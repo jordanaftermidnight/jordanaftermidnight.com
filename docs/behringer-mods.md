@@ -155,6 +155,18 @@ values will differ: trace each node on your Surges board before soldering.**
 mod parts: two toggles, a pot and four jacks, wired to the PCB with flying leads. maffez sketched
 a similar 4 HP extension.
 
+### Expander: LIQUID X 🧪 (designed and simulated, not yet built)
+
+[`hardware/surges-expander/`](../hardware/surges-expander/) is a 10 HP companion module. It connects over a 10-pin ribbon to a small tap board inside the Surges and adds:
+
+- **Buffered pole outputs:** −6, −12, −18 and −24 dB/oct, polarity-corrected, with LP4 skipping the VCA.
+- **Pole-mix outputs:** NOTCH, PHASER, HP4 and ALLPASS.
+- **FM 2** (attenuverter) and **RES 2** (attenuator) CV inputs, injected at the Surges' own summing nodes.
+
+The circuit is a SPICE netlist checked by `sim/verify.py` against the pole-mixing maths, the CV scaling and a tolerance Monte Carlo. The panel is `hardware/panels/layouts/surges-expander.json`.
+
+It replaces the jack half of the `surges-mod` column (the `-6/-12/-18 dB` jacks). The toggles, DRIVE and VCA IN mods still need that column, or a stock-width panel plus the expander.
+
 ---
 
 ## Skies

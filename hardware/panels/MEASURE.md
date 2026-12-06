@@ -217,6 +217,28 @@ Fits: Behringer STEPS (0720-ADI) — Mutable Stages clone
 - Slider slots are the rendered windows (3.15 × 29.96 mm). Measure the slider stem width and travel.
 - The six slider caps are lit: the slot must clear the cap's light pipe if it passes through the panel.
 
+## LIQUID X — `surges-expander` (10 HP, 50.5 mm)
+
+Fits: New 10 HP companion expander for Behringer SURGES: circuit in hardware/surges-expander (not a stock panel)
+
+| id | part | x mm | y mm | cut | measured x | measured y | measured size |
+|---|---|---:|---:|---|---|---|---|
+| pot_fm2 | FM 2 ± (potentiometer (M7 bushing)) | 13.82 | 24.00 | Ø7.5 | | | |
+| pot_res2 | RES 2 (potentiometer (M7 bushing)) | 36.68 | 24.00 | Ø7.5 | | | |
+| j_fm2 | FM 2 (3.5 mm jack) | 13.82 | 44.00 | Ø6.5 | | | |
+| j_res2 | RES 2 (3.5 mm jack) | 36.68 | 44.00 | Ø6.5 | | | |
+| j_lp1 | -6 (3.5 mm jack) | 8.11 | 71.00 | Ø6.5 | | | |
+| j_lp2 | -12 (3.5 mm jack) | 19.54 | 71.00 | Ø6.5 | | | |
+| j_lp3 | -18 (3.5 mm jack) | 30.96 | 71.00 | Ø6.5 | | | |
+| j_lp4 | -24 (3.5 mm jack) | 42.40 | 71.00 | Ø6.5 | | | |
+| j_notch | NOTCH (3.5 mm jack) | 8.11 | 101.00 | Ø6.5 | | | |
+| j_phaser | PHASER (3.5 mm jack) | 19.54 | 101.00 | Ø6.5 | | | |
+| j_hp4 | HP4 (3.5 mm jack) | 30.96 | 101.00 | Ø6.5 | | | |
+| j_allpass | ALLPASS (3.5 mm jack) | 42.40 | 101.00 | Ø6.5 | | | |
+
+- Hole positions are a free design, not measured from anything: lay out the expander PCB to match them (or move them here first and rebuild).
+- Jack footprints assume Thonkiconn-style jacks with 8 mm nuts; other jacks may need the pitch checked.
+
 ## LIQUID+ — `surges-mod` (12 HP, 60.6 mm)
 
 Fits: Behringer SURGES (0720-ADH) — stock 8 HP layout + 4 HP mod column (the PCB stays at the left; mod parts wire in with flying leads)

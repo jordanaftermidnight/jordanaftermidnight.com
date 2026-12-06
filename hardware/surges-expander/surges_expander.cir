@@ -1,0 +1,172 @@
+* SURGES expander ("WAKE"): pole outputs, pole-mix outputs, FM2 and RES CV2.
+* Source-of-truth netlist. Simulate with: python3 sim/verify.py  (needs ngspice)
+*
+* Part 1 is a behavioural model of the Surges / Ripples 2020 filter core at zero
+* resonance, so the expander can be checked end to end. Part 2 is the expander
+* circuit itself: every R, every op-amp section and every connection in it is
+* what you build. U1..U5 are quad op-amps with the standard quad pinout:
+* OPA1679 (16 MHz, the part Ripples 2020 uses) is the nominal choice. OPA4172
+* (10 MHz) is fine. A TL074 works, but the mix outputs lose accuracy above ~5 kHz
+* (verify.py reports both).
+*
+* Signal levels: a Surges tap (FILTER_IN, LP1..LP4) carries about 0.3x the IN 2
+* jack voltage. Every expander output has gain 1.5 from the taps, the same
+* passband gain as the stock HP output (51k/33.2k), so levels match the stock outputs.
+
+.param fc=1k
+.param Rcell=33.2k Ccell=220p
+.param gcell={2*3.14159265358979*fc*Rcell*Ccell}
+* trimmer settings (0..50k rheostat in series with 105k = 105k..155k).
+* Nominal 15k gives the ideal weight (120k); verify.py checks the trim range.
+.param trim_hp4=15k trim_ph=15k
+* op-amp gain-bandwidth (16 MHz = OPA1679)
+.param gbw=16e6
+* pot positions 0..1 (CCW..CW)
+.param pfm=1 pq=1
+
+* Op-amp model: 200k open-loop gain, single pole at gbw. in+ in- out
+.subckt opamp inp inn out
+Egain n1 0 inp inn 200k
+Rp n1 n2 1k
+Cp n2 0 {200k/(2*3.14159265358979*gbw*1k)}
+Eout out 0 n2 0 1
+.ends
+
+* ---------------------------------------------------------------- Part 1: Surges core model
+* FILTER_IN (net name on the Ripples 2020 schematic) driven by the test source.
+VIN FILTER_IN 0 DC 0 AC 1
+* One V2164 cell + OPA1679 integrator per pole (inverting 1-pole low-pass).
+* The 2164 input is a virtual ground (Vs* senses its current); its output current
+* gcell*i drives the integrator, giving LPn/LPn-1 = -1/(1 + s*Rcell*Ccell/gcell).
+.subckt cell in out
+Rin in s {Rcell}
+Rfb out s {Rcell}
+Vs s 0 DC 0
+F1 0 m Vs {gcell}
+C1 m out {Ccell}
+Eop out 0 0 m 1e6
+.ends
+XC1 FILTER_IN LP1 cell
+XC2 LP1 LP2 cell
+XC3 LP2 LP3 cell
+XC4 LP3 LP4 cell
+
+* ---------------------------------------------------------------- Part 2: the expander
+* Tap board, soldered inside the Surges: 1k isolation resistors so the ribbon
+* capacitance never loads the filter-core op-amps.
+RT0 FILTER_IN T0 1k
+RT1 LP1 T1 1k
+RT2 LP2 T2 1k
+RT3 LP3 T3 1k
+RT4 LP4 T4 1k
+* (ribbon: T0..T4, FM2_W, Q2_W, 3x GND; see README)
+
+* Tap buffers U1A..U1D, U2A (unity followers), 1M bias resistors to ground.
+RB0 T0 0 1Meg
+RB1 T1 0 1Meg
+RB2 T2 0 1Meg
+RB3 T3 0 1Meg
+RB4 T4 0 1Meg
+XU1A T0 B0 B0 opamp
+XU1B T1 B1 B1 opamp
+XU1C T2 B2 B2 opamp
+XU1D T3 B3 B3 opamp
+XU2A T4 B4 B4 opamp
+
+* Pole outputs, all in phase with the input at DC, gain 1.5.
+* LP1, LP3 come out of the core inverted: inverting stages 20k/30k.
+* LP2, LP4 are already in phase: non-inverting stages 1 + 10k/20k.
+R11 B1 N1 20k
+R12 N1 O1 30k
+XU2B 0 N1 O1 opamp
+R21 N2 0 20k
+R22 N2 O2 10k
+XU2C B2 N2 O2 opamp
+R31 B3 N3 20k
+R32 N3 O3 30k
+XU2D 0 N3 O3 opamp
+R41 N4 0 20k
+R42 N4 O4 10k
+XU3A B4 N4 O4 opamp
+
+* Pole mixers (inverting summers; weight w = R0/R, gain Rf/R0 = 1.5).
+* NOTCH  IN,LP1,LP2 = 1,2,2      (s^2+1)/(1+s)^2, null at cutoff.  R0 = 200k
+RN0 B0 SN 200k
+RN1 B1 SN 100k
+RN2 B2 SN 100k
+RNF SN ON 300k
+XU3B 0 SN ON opamp
+* ALLPASS IN,LP1,LP2 = 1,4,4    (1-s)^2/(1+s)^2, flat, 360 deg at high f.  R0 = 120k
+RA0 B0 SA 120k
+RA1 B1 SA 30k
+RA2 B2 SA 30k
+RAF SA OA 180k
+XU3C 0 SA OA opamp
+* HP4 IN..LP4 = 1,4,6,4,1       s^4/(1+s)^4, 24 dB/oct.  R0 = 120k (105k + 50k trim)
+RH0 B0 SH0 105k
+RH0T SH0 SH {trim_hp4}
+RH1 B1 SH 30k
+RH2 B2 SH 20k
+RH3 B3 SH 30k
+RH4 B4 SH 120k
+RHF SH OH 180k
+XU3D 0 SH OH opamp
+* PHASER IN..LP3 = 1,3,6,4      (s^3+3s)/(1+s)^3, notches at DC and sqrt(3)*fc.  R0 = 120k
+RP0 B0 SP0 105k
+RP0T SP0 SP {trim_ph}
+RP1A B1 SP1 20k
+RP1B SP1 SP 20k
+RP2 B2 SP 20k
+RP3 B3 SP 30k
+RPF SP OP 180k
+XU4A 0 SP OP opamp
+
+* Output resistors to the jacks.
+RJ1 O1 J_LP1 1k
+RJ2 O2 J_LP2 1k
+RJ3 O3 J_LP3 1k
+RJ4 O4 J_LP4 1k
+RJN ON J_NOTCH 1k
+RJA OA J_AP 1k
+RJH OH J_HP4 1k
+RJP OP J_PHASER 1k
+* 100k loads = a typical module input on every output
+RL1 J_LP1 0 100k
+RL2 J_LP2 0 100k
+RL3 J_LP3 0 100k
+RL4 J_LP4 0 100k
+RLN J_NOTCH 0 100k
+RLA J_AP 0 100k
+RLH J_HP4 0 100k
+RLP J_PHASER 0 100k
+
+* FM2 input with attenuverter (100k lin pot, centre = off).
+VFM J_FM2 0 DC 0
+RFMB J_FM2 0 100k
+XU4B J_FM2 FMB FMB opamp
+RFI1 FMB FMN 100k
+RFI2 FMN FMI 100k
+XU4C 0 FMN FMI opamp
+* pot: end A = FMB (CW), end B = FMI (CCW), wiper FMW
+RPFA FMB FMW {100k*(1-pfm)+1}
+RPFB FMW FMI {100k*pfm+1}
+XU4D FMW FM2_W FM2_W opamp
+
+* RES CV2 input with attenuator (100k lin pot to ground).
+VQ J_Q2 0 DC 0
+RPQA J_Q2 QW {100k*(1-pq)+1}
+RPQB QW 0 {100k*pq+1}
+XU5A QW Q2_W Q2_W opamp
+* U5B..U5D spare: tie + to GND, - to output.
+
+* Injection resistors, on the tap board inside the Surges, and a model of the
+* two Surges CV summers they feed (Ripples 2020: IC6B cutoff summer with
+* R38+R41 = 20.1k calibrated feedback; IC6A resonance V-to-I driver with R32 51k).
+RFMX FM2_W SFC 100k
+RFCF SFC FCV 20.1k
+XFC 0 SFC FCV opamp
+RQX Q2_W SQ 22k
+RQF SQ QV 51k
+XQV 0 SQ QV opamp
+
+.end

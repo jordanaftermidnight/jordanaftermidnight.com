@@ -1,0 +1,126 @@
+{
+  "id": "surges-expander",
+  "title": "LIQUID X",
+  "titleSize": 3.0,
+  "fits": "New 10 HP companion expander for Behringer SURGES: circuit in hardware/surges-expander (not a stock panel)",
+  "hp": 10,
+  "mount": "four",
+  "source": "Original layout on a 2.25 HP (11.43 mm) column grid centred on the panel. Pots and jacks are standard Alpha 9 mm / Thonkiconn PJ301M-12 sizes.",
+  "expect": {
+    "jack": 10,
+    "pot": 2
+  },
+  "unverified": [
+    "Hole positions are a free design, not measured from anything: lay out the expander PCB to match them (or move them here first and rebuild).",
+    "Jack footprints assume Thonkiconn-style jacks with 8 mm nuts; other jacks may need the pitch checked."
+  ],
+  "texts": [
+    {
+      "x": 25.25,
+      "y": 58.5,
+      "text": "POLES  dB/oct, in phase",
+      "size": 1.6,
+      "color": "dim"
+    },
+    {
+      "x": 25.25,
+      "y": 88.5,
+      "text": "POLE MIX",
+      "size": 1.6,
+      "color": "dim"
+    },
+    {
+      "x": 25.25,
+      "y": 114.0,
+      "text": "trim HP4 + PHASER on PCB",
+      "size": 1.4,
+      "color": "dim"
+    }
+  ],
+  "parts": [
+    {
+      "id": "pot_fm2",
+      "type": "pot",
+      "x": 13.82,
+      "y": 24.0,
+      "label": "FM 2 ±"
+    },
+    {
+      "id": "pot_res2",
+      "type": "pot",
+      "x": 36.68,
+      "y": 24.0,
+      "label": "RES 2"
+    },
+    {
+      "id": "j_fm2",
+      "type": "jack",
+      "x": 13.82,
+      "y": 44.0,
+      "label": "FM 2"
+    },
+    {
+      "id": "j_res2",
+      "type": "jack",
+      "x": 36.68,
+      "y": 44.0,
+      "label": "RES 2"
+    },
+    {
+      "id": "j_lp1",
+      "type": "jack",
+      "x": 8.105,
+      "y": 71.0,
+      "label": "-6"
+    },
+    {
+      "id": "j_lp2",
+      "type": "jack",
+      "x": 19.535,
+      "y": 71.0,
+      "label": "-12"
+    },
+    {
+      "id": "j_lp3",
+      "type": "jack",
+      "x": 30.965,
+      "y": 71.0,
+      "label": "-18"
+    },
+    {
+      "id": "j_lp4",
+      "type": "jack",
+      "x": 42.395,
+      "y": 71.0,
+      "label": "-24"
+    },
+    {
+      "id": "j_notch",
+      "type": "jack",
+      "x": 8.105,
+      "y": 101.0,
+      "label": "NOTCH"
+    },
+    {
+      "id": "j_phaser",
+      "type": "jack",
+      "x": 19.535,
+      "y": 101.0,
+      "label": "PHASER"
+    },
+    {
+      "id": "j_hp4",
+      "type": "jack",
+      "x": 30.965,
+      "y": 101.0,
+      "label": "HP4"
+    },
+    {
+      "id": "j_allpass",
+      "type": "jack",
+      "x": 42.395,
+      "y": 101.0,
+      "label": "ALLPASS"
+    }
+  ]
+}
