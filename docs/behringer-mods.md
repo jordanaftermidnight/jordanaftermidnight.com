@@ -124,8 +124,14 @@ differs. Use `hardware/panels/layouts/steps.json`.
 
 ## Surges
 
-Surges is analog, a clone of Mutable Ripples (2020): a 4-pole OTA filter with an LP2/LP4 slope
-switch into a VCA. It has no firmware. Every mod below is a circuit change.
+Surges is analog, a clone of Mutable Ripples (2020). Behringer's page lists "2164 and 13700".
+In Ripples 2020 ([schematic and BOM](https://github.com/pichenettes/eurorack/tree/master/ripples)):
+
+- **Filter poles:** four cells of a V2164 VCA chip, each feeding an OPA1679 integrator. This is not an OTA ladder.
+- **LM13700:** one half runs the resonance loop and passband compensation; the other is the output VCA.
+- **SW1:** selects LP2 or LP4 into that VCA (and BP2/BP4 for the BP output).
+
+It has no firmware. Every mod below is a circuit change.
 
 ### Hardware mods ✅ (maffez)
 
@@ -138,7 +144,7 @@ values will differ: trace each node on your Surges board before soldering.**
 |---|---|---|
 | **More IN 1 drive** | Lower R58 (100 k): wire 47 k–100 k across the IN 1 jack tip lug and the IN 1 pot wiper. | none |
 | **Filter feedback** | Lift J1's (IN 1) normal lug from ground and wire it through **33 k** to the VCA OUT tip (J9). With nothing plugged into IN 1, IN 1 GAIN becomes the feedback amount. maffez demonstrates a −6 dB response with it. | none (IN 1 GAIN pot) |
-| **Reso-compensation on/off** | SPST switch between C16 (4.7 µF) and R25 (33.2 k). Off = the bass thins out as resonance rises, like a classic OTA ladder. | `COMP` toggle |
+| **Reso-compensation on/off** | SPST switch between C16 (4.7 µF) and R25 (33.2 k). Off = the bass thins out as resonance rises, like a classic ladder filter. | `COMP` toggle |
 | **Limit resonance** | 6.8 k–8.2 k from the R26/R27 junction to ground, optionally through an SPST switch. | `LIMIT` toggle |
 | **Individual pole outputs** | Tap the LP1, LP2, LP3 cap/amp junctions. Quick version: 4.7 µF + 1 k to a jack. Buffered version: quad op-amp, pole → 47 k → + input, 100 k (optionally ‖ 22 pF) feedback, 1 k series output. LP4 is the stock LP output. | `-6 dB` `-12 dB` `-18 dB` jacks |
 | **Pole mixing** | Mix pole outputs externally (or with an internal mixer) to make notch, band-pass and other responses. | (uses the pole jacks) |
