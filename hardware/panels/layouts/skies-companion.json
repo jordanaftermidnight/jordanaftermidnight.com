@@ -1,0 +1,205 @@
+{
+  "id": "skies-companion",
+  "title": "GRANULAR X",
+  "titleSize": 3.0,
+  "fits": "New 12 HP patch-in companion for Behringer SKIES: circuit in hardware/skies-companion (not a stock panel)",
+  "hp": 12,
+  "mount": "four",
+  "source": "Original layout on a 13.2 mm four-column grid centred on the panel. Alpha 9 mm pots, Thonkiconn jacks, 6 mm-bushing sub-mini toggle, 7 mm push button.",
+  "expect": {
+    "jack": 17,
+    "pot": 4,
+    "button": 1,
+    "toggle": 1
+  },
+  "unverified": [
+    "Hole positions are a free design: lay out the companion PCB to match them (or move them here first and rebuild).",
+    "FOOT SW is a 3.5 mm jack: use a 6.35 mm-to-3.5 mm adapter for a standard sustain-style footswitch."
+  ],
+  "texts": [
+    {
+      "x": 30.3,
+      "y": 17.0,
+      "text": "ATTENUVERTERS · +5 V when unpatched",
+      "size": 1.4,
+      "color": "dim"
+    },
+    {
+      "x": 30.3,
+      "y": 63.5,
+      "text": "GATES",
+      "size": 1.6,
+      "color": "dim"
+    },
+    {
+      "x": 30.3,
+      "y": 98.0,
+      "text": "+6 dB OUTPUT",
+      "size": 1.6,
+      "color": "dim"
+    }
+  ],
+  "parts": [
+    {
+      "id": "pot_att1",
+      "type": "pot",
+      "x": 10.5,
+      "y": 28.0,
+      "label": "1 ±"
+    },
+    {
+      "id": "pot_att2",
+      "type": "pot",
+      "x": 23.7,
+      "y": 28.0,
+      "label": "2 ±"
+    },
+    {
+      "id": "pot_att3",
+      "type": "pot",
+      "x": 36.9,
+      "y": 28.0,
+      "label": "3 ±"
+    },
+    {
+      "id": "pot_att4",
+      "type": "pot",
+      "x": 50.1,
+      "y": 28.0,
+      "label": "4 ±"
+    },
+    {
+      "id": "j_cv1_in",
+      "type": "jack",
+      "x": 10.5,
+      "y": 42.5,
+      "label": "in"
+    },
+    {
+      "id": "j_cv2_in",
+      "type": "jack",
+      "x": 23.7,
+      "y": 42.5,
+      "label": "in"
+    },
+    {
+      "id": "j_cv3_in",
+      "type": "jack",
+      "x": 36.9,
+      "y": 42.5,
+      "label": "in"
+    },
+    {
+      "id": "j_cv4_in",
+      "type": "jack",
+      "x": 50.1,
+      "y": 42.5,
+      "label": "in"
+    },
+    {
+      "id": "j_cv1_out",
+      "type": "jack",
+      "x": 10.5,
+      "y": 56.0,
+      "label": "out"
+    },
+    {
+      "id": "j_cv2_out",
+      "type": "jack",
+      "x": 23.7,
+      "y": 56.0,
+      "label": "out"
+    },
+    {
+      "id": "j_cv3_out",
+      "type": "jack",
+      "x": 36.9,
+      "y": 56.0,
+      "label": "out"
+    },
+    {
+      "id": "j_cv4_out",
+      "type": "jack",
+      "x": 50.1,
+      "y": 56.0,
+      "label": "out"
+    },
+    {
+      "id": "btn_trig",
+      "type": "button",
+      "x": 10.5,
+      "y": 73.5,
+      "label": "TRIG"
+    },
+    {
+      "id": "j_trig_in",
+      "type": "jack",
+      "x": 23.7,
+      "y": 73.5,
+      "label": "in"
+    },
+    {
+      "id": "tog_freeze",
+      "type": "toggle",
+      "x": 36.9,
+      "y": 73.5,
+      "label": "FREEZE"
+    },
+    {
+      "id": "j_frz_in",
+      "type": "jack",
+      "x": 50.1,
+      "y": 73.5,
+      "label": "in"
+    },
+    {
+      "id": "j_trig_out",
+      "type": "jack",
+      "x": 10.5,
+      "y": 88.0,
+      "label": "TRIG out"
+    },
+    {
+      "id": "j_foot",
+      "type": "jack",
+      "x": 36.9,
+      "y": 88.0,
+      "label": "FOOT SW"
+    },
+    {
+      "id": "j_frz_out",
+      "type": "jack",
+      "x": 50.1,
+      "y": 88.0,
+      "label": "FRZ out"
+    },
+    {
+      "id": "j_in_l",
+      "type": "jack",
+      "x": 10.5,
+      "y": 108.0,
+      "label": "in L"
+    },
+    {
+      "id": "j_in_r",
+      "type": "jack",
+      "x": 23.7,
+      "y": 108.0,
+      "label": "in R"
+    },
+    {
+      "id": "j_out_l",
+      "type": "jack",
+      "x": 36.9,
+      "y": 108.0,
+      "label": "OUT L"
+    },
+    {
+      "id": "j_out_r",
+      "type": "jack",
+      "x": 50.1,
+      "y": 108.0,
+      "label": "OUT R"
+    }
+  ]
+}

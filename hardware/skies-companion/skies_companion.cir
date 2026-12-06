@@ -1,0 +1,120 @@
+* SKIES companion ("GRANULAR X"): manual TRIG, FREEZE toggle + footswitch,
+* four CV attenuverters and a stereo +6 dB output boost.
+* Source-of-truth netlist. Simulate with: python3 sim/verify.py  (needs ngspice)
+*
+* It patches into Skies' front-panel jacks with cables, so it needs no internal
+* access and works whatever MCU Behringer used. Skies' published input specs:
+* CV +-8 V, gates 5 Vpp, all 50 k; audio out AC coupled, 1 k.
+*
+* Rails: +12 V / -12 V from the bus; +5 V from a 78L05 (logic side, MCP6004);
+* 5.000 V reference from an LM4040-5.0 (attenuverter normal).
+* U1, U2, U3: TL074 (+-12 V). U4: MCP6004 (rail-to-rail, 0..5 V).
+
+.param ext_trig=0 ext_frz=0 btn=0 tog=0 foot=0 open_foot=1
+.param p1=1
+.param gbw=3e6
+
+* TL074-class op-amp: 200k gain, single pole at gbw, output clamped at +-10.5 V
+.subckt opamp inp inn out
+Egain n1 0 inp inn 200k
+Rp n1 n2 1k
+Cp n2 0 {200k/(2*3.14159265358979*gbw*1k)}
+Bout out 0 V = { min(10.5, max(-10.5, v(n2))) }
+.ends
+* MCP6004 as a comparator on 0..5 V (rail-to-rail output)
+.subckt comp5 inp inn out
+Bout out 0 V = { 2.5 + 2.5*tanh(2000*(v(inp)-v(inn))) }
+.ends
+.model SCH D(IS=2e-7 N=1.0 RS=2 BV=30)
+
+VP12 VCC 0 DC 12
+VM12 VEE 0 DC -12
+V5 V5 0 DC 5
+VREF REF5 0 DC 5
+
+* ------------------------------------------------------------- GATES (U4, 5 V side)
+* Threshold reference 0.495 V for both external-gate comparators: 9.1k/1k from 5 V.
+RTH1 V5 TH 9.1k
+RTH2 TH 0 1k
+* External TRIG input: 100k/33k divider (jack 2.0 V -> 0.5 V), clamps to the 0..5 V rails.
+VXT J_TRIG_IN 0 DC {ext_trig}
+RXT1 J_TRIG_IN XT 100k
+RXT2 XT 0 33k
+DXT1 XT V5 SCH
+DXT2 0 XT SCH
+XU4A XT TH CT comp5
+* TRIG button: momentary, from +5 V
+SBT V5 BTN_T btnctl 0 SWMOD
+VBTN btnctl 0 DC {btn}
+* diode OR into the output node, 100k pull-down, 1k to the jack
+DT1 CT GT SCH
+DT2 BTN_T GT SCH
+RGT GT 0 100k
+RJT GT J_TRIG_OUT 1k
+RLT J_TRIG_OUT 0 50k
+
+* External FREEZE input: same comparator as TRIG.
+VXF J_FRZ_IN 0 DC {ext_frz}
+RXF1 J_FRZ_IN XF 100k
+RXF2 XF 0 33k
+DXF1 XF V5 SCH
+DXF2 0 XF SCH
+XU4B XF TH CF comp5
+* Footswitch jack: tip pulled up to 5 V by 10k, 100n debounce; a closed
+* footswitch shorts tip to sleeve. Comparator: high when tip < 2.5 V.
+RFU V5 FT 10k
+CFD FT 0 100n
+SFS FT 0 footctl 0 SWMOD
+VFOOT footctl 0 DC {foot}
+RFH1 V5 HALF 10k
+RFH2 HALF 0 10k
+XU4C HALF FT CFS comp5
+* FREEZE toggle (latching), from +5 V
+STG V5 TOG_F togctl 0 SWMOD
+VTOG togctl 0 DC {tog}
+DF1 CF GF SCH
+DF2 CFS GF SCH
+DF3 TOG_F GF SCH
+RGF GF 0 100k
+RJF GF J_FRZ_OUT 1k
+RLF J_FRZ_OUT 0 50k
+* U4D spare: + to GND, - to output.
+.model SWMOD SW(VT=0.5 VH=0.1 RON=0.1 ROFF=1G)
+
+* ------------------------------------------------------------- ATTENUVERTERS (U1, U2, U3A)
+* Shared normal: LM4040-5.0 buffered by U3A, to the switch lug of all four CV IN jacks.
+XU3A REF5 NORM NORM opamp
+* Channel 1 (channels 2-4 are identical: R?01..R?04 per channel).
+* Unpatched (param open1=1) the jack's switch connects NORM; patched, the cable drives it.
+.param open1=1 vin1=0
+VIN1 J_CV1_SRC 0 DC {vin1}
+RSRC1 J_CV1_SRC J_CV1_S 1k
+SSRC1 J_CV1_S J_CV1_TIP p1ctl 0 SWMOD
+VP1C p1ctl 0 DC {1-open1}
+SN1 NORM J_CV1_TIP n1ctl 0 SWMOD
+VN1 n1ctl 0 DC {open1}
+* jack tip drives pot end A directly and a unity inverter (U1A) for pot end B
+R101 J_CV1_TIP N1I 100k
+R102 N1I N1B 100k
+XU1A 0 N1I N1B opamp
+* 100k lin pot: A (CW) = jack, B (CCW) = inverted, wiper W1
+RP1A J_CV1_TIP W1 {100k*(1-p1)+1}
+RP1B W1 N1B {100k*p1+1}
+XU1B W1 O1 O1 opamp
+R103 O1 J_CV1_OUT 1k
+RL1 J_CV1_OUT 0 50k
+
+* ------------------------------------------------------------- +6 dB STEREO BOOST (U3B, U3C)
+VAL J_IN_L 0 DC 0 AC 1
+CIL J_IN_L BL 1u
+RBL BL 0 100k
+R301 OL GL 10k
+R302 GL 0 10k
+XU3B BL GL OL opamp
+R303 OL J_OUT_L 1k
+RLL J_OUT_L 0 100k
+* Right channel identical (C, 100k, 10k/10k, 1k); IN R is normalled to IN L
+* through the IN R jack's switch, so a mono patch feeds both sides.
+* U3D spare.
+
+.end

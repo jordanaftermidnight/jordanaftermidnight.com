@@ -60,6 +60,39 @@ Fits: Behringer FOUR LFO (0720-ACN) — Xaoc Batumi + Poti clone
 - Fader slots are the rendered slot windows (2.98 × 27.07 mm). Measure the fader stem width and travel: slot = stem + 0.4 wide, travel + stem + 0.4 long.
 - Firmware updates use a micro-USB socket on the PCB edge (not on the panel), so no panel opening is needed.
 
+## GRANULAR X — `skies-companion` (12 HP, 60.6 mm)
+
+Fits: New 12 HP patch-in companion for Behringer SKIES: circuit in hardware/skies-companion (not a stock panel)
+
+| id | part | x mm | y mm | cut | measured x | measured y | measured size |
+|---|---|---:|---:|---|---|---|---|
+| pot_att1 | 1 ± (potentiometer (M7 bushing)) | 10.50 | 28.00 | Ø7.5 | | | |
+| pot_att2 | 2 ± (potentiometer (M7 bushing)) | 23.70 | 28.00 | Ø7.5 | | | |
+| pot_att3 | 3 ± (potentiometer (M7 bushing)) | 36.90 | 28.00 | Ø7.5 | | | |
+| pot_att4 | 4 ± (potentiometer (M7 bushing)) | 50.10 | 28.00 | Ø7.5 | | | |
+| j_cv1_in | in (3.5 mm jack) | 10.50 | 42.50 | Ø6.5 | | | |
+| j_cv2_in | in (3.5 mm jack) | 23.70 | 42.50 | Ø6.5 | | | |
+| j_cv3_in | in (3.5 mm jack) | 36.90 | 42.50 | Ø6.5 | | | |
+| j_cv4_in | in (3.5 mm jack) | 50.10 | 42.50 | Ø6.5 | | | |
+| j_cv1_out | out (3.5 mm jack) | 10.50 | 56.00 | Ø6.5 | | | |
+| j_cv2_out | out (3.5 mm jack) | 23.70 | 56.00 | Ø6.5 | | | |
+| j_cv3_out | out (3.5 mm jack) | 36.90 | 56.00 | Ø6.5 | | | |
+| j_cv4_out | out (3.5 mm jack) | 50.10 | 56.00 | Ø6.5 | | | |
+| btn_trig | TRIG (push button) | 10.50 | 73.50 | Ø7 | | | |
+| j_trig_in | in (3.5 mm jack) | 23.70 | 73.50 | Ø6.5 | | | |
+| tog_freeze | FREEZE (sub-mini toggle (1/4" bushing)) | 36.90 | 73.50 | Ø6.4 | | | |
+| j_frz_in | in (3.5 mm jack) | 50.10 | 73.50 | Ø6.5 | | | |
+| j_trig_out | TRIG out (3.5 mm jack) | 10.50 | 88.00 | Ø6.5 | | | |
+| j_foot | FOOT SW (3.5 mm jack) | 36.90 | 88.00 | Ø6.5 | | | |
+| j_frz_out | FRZ out (3.5 mm jack) | 50.10 | 88.00 | Ø6.5 | | | |
+| j_in_l | in L (3.5 mm jack) | 10.50 | 108.00 | Ø6.5 | | | |
+| j_in_r | in R (3.5 mm jack) | 23.70 | 108.00 | Ø6.5 | | | |
+| j_out_l | OUT L (3.5 mm jack) | 36.90 | 108.00 | Ø6.5 | | | |
+| j_out_r | OUT R (3.5 mm jack) | 50.10 | 108.00 | Ø6.5 | | | |
+
+- Hole positions are a free design: lay out the companion PCB to match them (or move them here first and rebuild).
+- FOOT SW is a 3.5 mm jack: use a 6.35 mm-to-3.5 mm adapter for a standard sustain-style footswitch.
+
 ## GRANULAR — `skies` (18 HP, 91.3 mm)
 
 Fits: Behringer SKIES (0720-ADM) — Mutable Clouds clone

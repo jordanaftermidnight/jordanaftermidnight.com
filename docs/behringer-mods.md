@@ -220,6 +220,19 @@ These are new hardware *and* firmware, not mods.
 bushings. Measure the jack body before cutting, and keep the FREEZE ring/LED and the USB-C
 opening (both are in `skies.json`).
 
+### Companion: GRANULAR X 🧪 (designed and simulated, not yet built)
+
+[`hardware/skies-companion/`](../hardware/skies-companion/) is a 12 HP module that needs no access inside Skies: it patches into the front-panel jacks. It adds:
+
+- a **TRIG** button, and a **TRIG in** that squares up any gate above 2 V
+- a latching **FREEZE** toggle, a **footswitch** jack and a **FREEZE in**
+- **four attenuverters**, each a ±5 V manual offset when nothing is patched
+- a **+6 dB stereo output** stage (IN R normalled to IN L)
+
+The circuit is a SPICE netlist checked by `sim/verify.py`. The panel is `hardware/panels/layouts/skies-companion.json`.
+
+Internal mods and custom firmware wait on board photos: see the [board photo guide](board-photo-guide.md).
+
 ---
 
 ## Four LFO

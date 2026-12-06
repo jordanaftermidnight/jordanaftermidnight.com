@@ -9,6 +9,7 @@ Every hole sits where the stock hole is, so the panel bolts onto the unmodified 
 | `surges` | SURGES (0720-ADH), Ripples 2020 clone | 8 | 40.3 mm | stock: two screws, left side only |
 | `surges-mod` | SURGES + 4 HP mod column | 12 | 60.6 mm | ★ parts for the mods in [`docs/behringer-mods.md`](../../docs/behringer-mods.md#surges) |
 | `surges-expander` | new 10 HP expander for SURGES (not a stock panel) | 10 | 50.5 mm | circuit and simulation in [`hardware/surges-expander`](../surges-expander/) |
+| `skies-companion` | new 12 HP patch-in companion for SKIES (not a stock panel) | 12 | 60.6 mm | circuit and simulation in [`hardware/skies-companion`](../skies-companion/) |
 | `fourlfo` | FOUR LFO (0720-ACN), Batumi + Poti clone | 14 | 70.8 mm | firmware USB is on the PCB edge, not the panel |
 | `steps` | STEPS (0720-ADI), Stages clone | 14 | 70.8 mm | |
 | `steps-qiemem` | STEPS running qiemem's multi-mode firmware | 14 | 70.8 mm | same holes, legends for the six modes |

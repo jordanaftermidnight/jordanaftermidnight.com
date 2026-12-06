@@ -157,6 +157,8 @@ openocd -f interface/stlink.cfg -f target/stm32f3x.cfg \
 
 ## 5. Four LFO (Batumi): what the photos must answer
 
+How to take the photos, module by module: [`docs/board-photo-guide.md`](../docs/board-photo-guide.md).
+
 Facts from the source:
 
 - Batumi runs on an **STM32F10x medium-density** part at 72 MHz.
