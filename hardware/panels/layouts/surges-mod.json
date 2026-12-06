@@ -1,0 +1,22 @@
+{
+  "id": "surges-mod",
+  "extends": "surges",
+  "title": "LIQUID+",
+  "hp": 12,
+  "mount": "four",
+  "fits": "Behringer SURGES (0720-ADH) — stock 8 HP layout + 4 HP mod column (the PCB stays at the left; mod parts wire in with flying leads)",
+  "source": "Stock part positions as in surges.json. Mod column from the maffez Ripples (2020) mods; see docs/behringer-mods.md before cutting.",
+  "unverified": [
+    "Mod circuits are documented against the Mutable Ripples 2020 schematic (ripples_V90). Behringer's reference designators and values will differ: trace each node on your Surges before soldering.",
+    "Mount the extra parts on a small perfboard or directly on the panel (panel-mount jacks, toggles, pot) and wire to the Surges PCB."
+  ],
+  "parts": [
+    { "id": "mod_sw_comp", "type": "toggle", "x": 50.45, "y": 15.5, "label": "COMP", "mod": true, "note": "SPST in series with the passband-loss compensation cap (C16 4.7 µF ↔ R25 33.2 k on Ripples 2020). On = stock sound, off = the low end thins as resonance rises." },
+    { "id": "mod_sw_limit", "type": "toggle", "x": 50.45, "y": 28.5, "label": "LIMIT", "mod": true, "note": "SPST + 6.8–8.2 k from the R26/R27 junction to ground: caps the maximum resonance." },
+    { "id": "mod_pot_drive", "type": "pot", "x": 50.45, "y": 44.5, "foot": 12.5, "label": "DRIVE", "mod": true, "note": "VCA input level: R24 replaced by a wire, then 10 k + 100 k–200 k pot in series between SW1 and C17. Turn up for an acid-style VCA overdrive." },
+    { "id": "mod_j_vca_in", "type": "jack", "x": 50.45, "y": 59.17, "label": "VCA IN", "mod": true, "note": "VCA insert: lift C17's switch-side leg; the PCB pad goes to this jack's normal (NC) lug, C17 to its tip. Unpatched = stock behaviour; patched = the LEVEL VCA processes any signal." },
+    { "id": "mod_j_lp1", "type": "jack", "x": 50.45, "y": 80.11, "label": "-6 dB", "mod": true, "note": "Pole tap LP1 (4.7 µF + 1 k for the quick version, or a buffered quad op-amp stage: 47 k in, 100 k feedback, 1 k out)." },
+    { "id": "mod_j_lp2", "type": "jack", "x": 50.45, "y": 100.08, "label": "-12 dB", "mod": true, "note": "Pole tap LP2, same buffer as LP1." },
+    { "id": "mod_j_lp3", "type": "jack", "x": 50.45, "y": 113.73, "label": "-18 dB", "mod": true, "note": "Pole tap LP3, same buffer as LP1. (LP4 is the stock LP output.)" }
+  ]
+}

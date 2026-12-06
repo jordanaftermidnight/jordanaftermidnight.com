@@ -1,0 +1,352 @@
+{
+  "id": "steps",
+  "title": "SEGMENTS",
+  "fits": "Behringer STEPS (0720-ADI) — Mutable Stages clone",
+  "hp": 14,
+  "mount": "four",
+  "source": "Hole centres measured from Behringer's front render Image_BE_0720-ADI_STEPS_Top_XL.png (14.45 px/mm). Expect ±0.3 mm.",
+  "expect": {
+    "jack": 18,
+    "pot": 6,
+    "button": 6,
+    "slider": 6,
+    "led": 6
+  },
+  "unverified": [
+    "Mode buttons have the LED inside the cap (forum reports say the Behringer button/LED arrangement does not match Mutable's Stages panel, so Stages panels do not fit).",
+    "Slider slots are the rendered windows (3.15 × 29.96 mm). Measure the slider stem width and travel.",
+    "The six slider caps are lit: the slot must clear the cap's light pipe if it passes through the panel."
+  ],
+  "texts": [
+    {
+      "x": 35.37,
+      "y": 10.9,
+      "text": "SHAPE / TIME",
+      "size": 1.5
+    },
+    {
+      "x": 35.37,
+      "y": 36.9,
+      "text": "TYPE · hold 2 s = loop",
+      "size": 1.5,
+      "color": "dim"
+    },
+    {
+      "x": 35.37,
+      "y": 75.0,
+      "text": "TIME / LEVEL",
+      "size": 1.6
+    },
+    {
+      "x": 35.37,
+      "y": 89.8,
+      "text": "GATE",
+      "size": 1.6
+    },
+    {
+      "x": 35.37,
+      "y": 108.5,
+      "text": "OUT",
+      "size": 1.6
+    }
+  ],
+  "parts": [
+    {
+      "id": "pot_1",
+      "type": "pot",
+      "x": 6.82,
+      "y": 15.4,
+      "foot": 6.7,
+      "note": "Rendered knob Ø6.7 (small 9 mm pots)."
+    },
+    {
+      "id": "pot_2",
+      "type": "pot",
+      "x": 18.23,
+      "y": 15.36,
+      "foot": 6.7
+    },
+    {
+      "id": "pot_3",
+      "type": "pot",
+      "x": 29.66,
+      "y": 15.36,
+      "foot": 6.7
+    },
+    {
+      "id": "pot_4",
+      "type": "pot",
+      "x": 41.07,
+      "y": 15.36,
+      "foot": 6.7
+    },
+    {
+      "id": "pot_5",
+      "type": "pot",
+      "x": 52.49,
+      "y": 15.36,
+      "foot": 6.7
+    },
+    {
+      "id": "pot_6",
+      "type": "pot",
+      "x": 63.92,
+      "y": 15.4,
+      "foot": 6.7
+    },
+    {
+      "id": "btn_1",
+      "type": "button",
+      "x": 6.82,
+      "y": 29.68,
+      "d": 6.2,
+      "foot": 7.6,
+      "measure": true,
+      "note": "LED button; rendered cap Ø5.8 in a Ø7.6 bezel."
+    },
+    {
+      "id": "btn_2",
+      "type": "button",
+      "x": 18.23,
+      "y": 29.68,
+      "d": 6.2,
+      "foot": 7.6,
+      "measure": true
+    },
+    {
+      "id": "btn_3",
+      "type": "button",
+      "x": 29.66,
+      "y": 29.68,
+      "d": 6.2,
+      "foot": 7.6,
+      "measure": true
+    },
+    {
+      "id": "btn_4",
+      "type": "button",
+      "x": 41.07,
+      "y": 29.65,
+      "d": 6.2,
+      "foot": 7.6,
+      "measure": true
+    },
+    {
+      "id": "btn_5",
+      "type": "button",
+      "x": 52.49,
+      "y": 29.65,
+      "d": 6.2,
+      "foot": 7.6,
+      "measure": true
+    },
+    {
+      "id": "btn_6",
+      "type": "button",
+      "x": 63.92,
+      "y": 29.68,
+      "d": 6.2,
+      "foot": 7.6,
+      "measure": true,
+      "note": "Hold while powering up = firmware update (audio into CV 6, slider 6 ≈ 50 % as input gain)."
+    },
+    {
+      "id": "sl_1",
+      "type": "slider",
+      "x": 6.82,
+      "y": 56.57,
+      "w": 3.15,
+      "h": 29.96,
+      "measure": true
+    },
+    {
+      "id": "sl_2",
+      "type": "slider",
+      "x": 18.23,
+      "y": 56.57,
+      "w": 3.15,
+      "h": 29.96,
+      "measure": true
+    },
+    {
+      "id": "sl_3",
+      "type": "slider",
+      "x": 29.66,
+      "y": 56.57,
+      "w": 3.15,
+      "h": 29.96,
+      "measure": true
+    },
+    {
+      "id": "sl_4",
+      "type": "slider",
+      "x": 41.07,
+      "y": 56.57,
+      "w": 3.15,
+      "h": 29.96,
+      "measure": true
+    },
+    {
+      "id": "sl_5",
+      "type": "slider",
+      "x": 52.49,
+      "y": 56.57,
+      "w": 3.15,
+      "h": 29.96,
+      "measure": true
+    },
+    {
+      "id": "sl_6",
+      "type": "slider",
+      "x": 63.92,
+      "y": 56.57,
+      "w": 3.15,
+      "h": 29.96,
+      "measure": true
+    },
+    {
+      "id": "j_cv_1",
+      "type": "jack",
+      "x": 6.82,
+      "y": 80.13
+    },
+    {
+      "id": "j_cv_2",
+      "type": "jack",
+      "x": 18.23,
+      "y": 80.13
+    },
+    {
+      "id": "j_cv_3",
+      "type": "jack",
+      "x": 29.66,
+      "y": 80.13
+    },
+    {
+      "id": "j_cv_4",
+      "type": "jack",
+      "x": 41.07,
+      "y": 80.13
+    },
+    {
+      "id": "j_cv_5",
+      "type": "jack",
+      "x": 52.49,
+      "y": 80.13
+    },
+    {
+      "id": "j_cv_6",
+      "type": "jack",
+      "x": 63.92,
+      "y": 80.13
+    },
+    {
+      "id": "j_gate_1",
+      "type": "jack",
+      "x": 6.82,
+      "y": 95.01
+    },
+    {
+      "id": "j_gate_2",
+      "type": "jack",
+      "x": 18.23,
+      "y": 95.01
+    },
+    {
+      "id": "j_gate_3",
+      "type": "jack",
+      "x": 29.66,
+      "y": 95.01
+    },
+    {
+      "id": "j_gate_4",
+      "type": "jack",
+      "x": 41.07,
+      "y": 95.01
+    },
+    {
+      "id": "j_gate_5",
+      "type": "jack",
+      "x": 52.49,
+      "y": 95.01
+    },
+    {
+      "id": "j_gate_6",
+      "type": "jack",
+      "x": 63.92,
+      "y": 95.01
+    },
+    {
+      "id": "led_out_1",
+      "type": "led",
+      "x": 6.82,
+      "y": 103.59
+    },
+    {
+      "id": "led_out_2",
+      "type": "led",
+      "x": 18.23,
+      "y": 103.59
+    },
+    {
+      "id": "led_out_3",
+      "type": "led",
+      "x": 29.66,
+      "y": 103.59
+    },
+    {
+      "id": "led_out_4",
+      "type": "led",
+      "x": 41.07,
+      "y": 103.59
+    },
+    {
+      "id": "led_out_5",
+      "type": "led",
+      "x": 52.49,
+      "y": 103.59
+    },
+    {
+      "id": "led_out_6",
+      "type": "led",
+      "x": 63.92,
+      "y": 103.59
+    },
+    {
+      "id": "j_out_1",
+      "type": "jack",
+      "x": 6.82,
+      "y": 113.72
+    },
+    {
+      "id": "j_out_2",
+      "type": "jack",
+      "x": 18.23,
+      "y": 113.72
+    },
+    {
+      "id": "j_out_3",
+      "type": "jack",
+      "x": 29.66,
+      "y": 113.72
+    },
+    {
+      "id": "j_out_4",
+      "type": "jack",
+      "x": 41.07,
+      "y": 113.72
+    },
+    {
+      "id": "j_out_5",
+      "type": "jack",
+      "x": 52.49,
+      "y": 113.72
+    },
+    {
+      "id": "j_out_6",
+      "type": "jack",
+      "x": 63.92,
+      "y": 113.72
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "skies",
+  "title": "GRANULAR",
+  "fits": "Behringer SKIES (0720-ADM) — Mutable Clouds clone",
+  "hp": 18,
+  "mount": "four",
+  "source": "Hole centres measured from Behringer's front render Image_BE_0720-ADM_SKIES_Top_XL.png (14.44 px/mm, calibrated on the panel edges, cross-checked on the Doepfer screw grid). Expect ±0.3 mm.",
+  "expect": { "jack": 12, "pot": 7, "led": 4, "button": 3, "usbc": 1 },
+  "unverified": [
+    "Stock panel measures 91.12 mm wide (Behringer spec); this file uses the Doepfer 18 HP width 91.30 mm. Part x positions are from the left edge either way.",
+    "Behringer jacks are reported to be non-threaded with plastic retention clips: measure the bushing before choosing the Ø6.5 jack hole, or swap the jacks for threaded ones (Thonkiconn-type) so the nuts hold the panel.",
+    "The lit ring round FREEZE may be part of the switch or a light pipe on the PCB. If it is under the panel, a Ø8.2 hole hides it: open the hole to the ring diameter (~10.4 mm) or add a ring of small holes."
+  ],
+  "parts": [
+    { "id": "btn_freeze", "type": "button", "x": 14.13, "y": 17.25, "d": 8.2, "foot": 10.4, "label": "FREEZE", "measure": true, "note": "Rendered cap Ø7.9 inside a lit ring Ø10.4. Measure the cap and the ring." },
+    { "id": "led_1", "type": "led", "x": 34.14, "y": 17.26 },
+    { "id": "led_2", "type": "led", "x": 41.76, "y": 17.26 },
+    { "id": "led_3", "type": "led", "x": 49.33, "y": 17.25 },
+    { "id": "led_4", "type": "led", "x": 56.95, "y": 17.25 },
+    { "id": "btn_param", "type": "button", "x": 69.06, "y": 17.32, "d": 7.6, "foot": 7.3, "label": "PARAM", "measure": true, "note": "Rendered cap Ø7.3." },
+    { "id": "btn_save", "type": "button", "x": 80.49, "y": 17.26, "d": 7.6, "foot": 7.3, "label": "SAVE", "measure": true, "note": "Rendered cap Ø7.3." },
+    { "id": "usb", "type": "usbc", "x": 80.35, "y": 29.30, "w": 9.4, "h": 3.8, "measure": true, "note": "USB-C receptacle opening is 8.94 × 3.26 mm; 9.4 × 3.8 leaves room for a cable overmould to seat. Check the receptacle's height above the PCB against panel thickness." },
+    { "id": "pot_position", "type": "pot", "x": 23.90, "y": 43.02, "foot": 12.3, "label": "POSITION" },
+    { "id": "pot_size", "type": "pot", "x": 45.58, "y": 43.09, "foot": 12.3, "label": "SIZE" },
+    { "id": "pot_pitch", "type": "pot", "x": 67.13, "y": 43.09, "foot": 12.3, "label": "PITCH" },
+    { "id": "pot_in_gain", "type": "pot", "x": 13.16, "y": 72.39, "foot": 12.3, "label": "IN GAIN" },
+    { "id": "pot_density", "type": "pot", "x": 34.71, "y": 72.32, "foot": 12.3, "label": "DENSITY" },
+    { "id": "pot_texture", "type": "pot", "x": 56.32, "y": 72.39, "foot": 12.3, "label": "TEXTURE" },
+    { "id": "pot_blend", "type": "pot", "x": 77.93, "y": 72.32, "foot": 12.3, "label": "BLEND" },
+    { "id": "j_freeze", "type": "jack", "x": 10.61, "y": 94.97, "label": "FREEZE" },
+    { "id": "j_trig", "type": "jack", "x": 24.59, "y": 94.97, "label": "TRIG" },
+    { "id": "j_pos", "type": "jack", "x": 38.58, "y": 94.97, "label": "POS" },
+    { "id": "j_size", "type": "jack", "x": 52.51, "y": 94.97, "label": "SIZE" },
+    { "id": "j_voct", "type": "jack", "x": 66.50, "y": 94.97, "label": "V/OCT" },
+    { "id": "j_blend", "type": "jack", "x": 80.49, "y": 94.97, "label": "BLEND" },
+    { "id": "j_in_l", "type": "jack", "x": 10.66, "y": 113.68, "label": "IN L" },
+    { "id": "j_in_r", "type": "jack", "x": 24.59, "y": 113.68, "label": "IN R" },
+    { "id": "j_dens", "type": "jack", "x": 38.58, "y": 113.68, "label": "DENS" },
+    { "id": "j_text", "type": "jack", "x": 52.51, "y": 113.68, "label": "TEXT" },
+    { "id": "j_out_l", "type": "jack", "x": 66.50, "y": 113.68, "label": "OUT L" },
+    { "id": "j_out_r", "type": "jack", "x": 80.49, "y": 113.68, "label": "OUT R" }
+  ]
+}

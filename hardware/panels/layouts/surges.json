@@ -1,0 +1,34 @@
+{
+  "id": "surges",
+  "title": "LIQUID",
+  "titleSize": 3.0,
+  "fits": "Behringer SURGES (0720-ADH) — Mutable Ripples (2020) clone",
+  "hp": 8,
+  "mount": "left",
+  "source": "Hole centres measured from Behringer's front render BE_0720-ADH_SURGES_Top.png (24.88 px/mm). Expect ±0.3 mm.",
+  "expect": { "jack": 9, "pot": 4, "led": 2, "switch": 1, "trim": 1 },
+  "unverified": [
+    "Stock panel uses two mounting holes, both on the left (x 7.5): kept here.",
+    "Right of the V/OCT trimmer cover the stock panel shows an empty ring (x 32.88, y 88.63, Ø~3.5). It is not in the quick start guide's control list and is not drilled here: look behind the panel for an unfitted LED footprint before deciding.",
+    "Behringer jacks are reported to be non-threaded on some of these clones: measure the bushing."
+  ],
+  "parts": [
+    { "id": "pot_freq", "type": "pot", "x": 12.10, "y": 17.04, "foot": 12.5, "label": "FREQ", "lp": "b", "loff": 0 },
+    { "id": "sw_slope", "type": "switch", "x": 28.65, "y": 18.55, "w": 3.5, "h": 8.1, "r": 0.6, "label": "SLOPE", "lp": "b", "measure": true, "note": "Rendered window 3.5 × 8.1 mm with a 2.6 mm lever. Up = 24 dB/oct, down = 12 dB/oct (LP and BP). Measure the lever width and travel; a slot of (lever + 0.4) × (travel + lever length + 0.4) is enough." },
+    { "id": "pot_reso", "type": "pot", "x": 28.58, "y": 43.13, "foot": 12.5, "label": "RESO" },
+    { "id": "pot_in1_gain", "type": "pot", "x": 7.44, "y": 59.20, "foot": 8.8, "label": "IN1 GAIN", "fs": 1.7 },
+    { "id": "pot_freq_cv", "type": "pot", "x": 20.14, "y": 59.17, "foot": 8.8, "label": "FM ±", "fs": 1.7 },
+    { "id": "led_in1", "type": "led", "x": 7.47, "y": 69.34 },
+    { "id": "j_in1", "type": "jack", "x": 7.44, "y": 80.11, "label": "IN 1" },
+    { "id": "j_freq_cv", "type": "jack", "x": 20.16, "y": 80.11, "label": "FREQ" },
+    { "id": "j_reso_cv", "type": "jack", "x": 32.84, "y": 80.11, "label": "RESO" },
+    { "id": "led_in2", "type": "led", "x": 7.47, "y": 88.71 },
+    { "id": "trim_voct", "type": "trim", "x": 20.18, "y": 88.63, "d": 4.0, "measure": true, "note": "Stock panel has a removable Ø5.5 cover over the V/OCT trimmer. A Ø4 hole gives screwdriver access; use Ø5.6 to reuse the stock cover." },
+    { "id": "j_in2", "type": "jack", "x": 7.47, "y": 100.08, "label": "IN 2" },
+    { "id": "j_voct", "type": "jack", "x": 20.18, "y": 100.08, "label": "V/OCT" },
+    { "id": "j_level", "type": "jack", "x": 32.84, "y": 100.08, "label": "LEVEL" },
+    { "id": "j_hp", "type": "jack", "x": 7.44, "y": 113.73, "label": "HP" },
+    { "id": "j_bp", "type": "jack", "x": 20.14, "y": 113.73, "label": "BP" },
+    { "id": "j_lp", "type": "jack", "x": 32.84, "y": 113.73, "label": "LP" }
+  ]
+}
