@@ -76,7 +76,7 @@ Clouds v3.0 uses an STM32F405RGT6 (TQFP64), a WM8731 codec on I2C2 plus I2S2 ful
 ### Inferences
 - **STM32F405 ADC pins free on Clouds (per firmware):** PB0 (ADC12_IN8), PB1 (ADC12_IN9), PC2 (ADC123_IN12), PC3 (ADC123_IN13). PC4 (IN14) and PC5 (IN15) are taken by the LED shift register. All 16 ADC-capable pins are therefore: 10 used for CV/pots, 2 used as GPIO (LEDs), and 4 free.
 - **Other GPIO not touched by firmware:** PA8 (MCO/TIM1_CH1), PA11/PA12 (USB OTG FS D−/D+), PC7, PC8, PC9, PC12, PC13, PC14/PC15 (32 kHz oscillator pins), PD2. PA13/PA14/PA15/PB3/PB4 go to the JTAG header; PB2 is BOOT1.
-- "Unused in firmware" does not prove a pin is unconnected on the PCB. The binary Eagle schematic was not net-traced, so confirm with a continuity check or by opening the .sch/.brd in Eagle before relying on these as mod points. This is how "Parasites"/"Clouds+CV" style hardware mods add inputs on genuine Clouds.
+- "Unused in firmware" does not prove a pin is unconnected on the PCB. The binary Eagle schematic was not net-traced, so confirm with a continuity check or by opening the .sch/.brd in Eagle before relying on these as mod points.
 - A Skies board would only share this pin map if Behringer kept an STM32F405 and copied the routing, which is unconfirmed (section 1).
 
 ### Gaps
@@ -144,7 +144,7 @@ The front panels are functionally **almost identical**. Skies' "SAVE/LOAD" and "
 - Clouds buttons: FREEZE (latching); "Blend parameter/Audio quality" (hold 1 s for quality); "Load/Save" (4 slots, saving audio data, quality and processing mode). INPUT GAIN −18 dB to +6 dB; IN R normalled to IN L — [MI Clouds manual](https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/manual/)
 - Skies: PARAMETER button selects BLEND function (Wet/Dry, Stereo spread, Feedback, Reverb) and quality (32 kHz/16-bit stereo 1 s; 32k/16-bit mono 2 s; 16k/8-bit stereo companded 4 s; 16k/8-bit mono companded 8 s). SAVE/LOAD holds memory slots. Hold PARAMETER 5 s for modes: Granular, Pitch-shift/Time-stretch, Looping delay, Spectral. Calibration: hold SAVE/LOAD + press PARAMETER, play C2 (1 V), then C4 (3 V). INPUT GAIN −18 dB to +6 dB. Jacks: FREEZE, TRIG, POSITION, SIZE, V/OCT, BLEND, DENSITY, TEXTURE, IN L/R, OUT L/R — [Skies QSG PDF](https://cdn-media.empowertribe.com/793227fb395f4263a10080bc4c5cfec4/QSG_BE_0720-ADM_SKIES_67x125mm_WW_2025-01-23_Rev.1.pdf)
 - Clouds firmware has 3 switches named SWITCH_MODE, SWITCH_WRITE and SWITCH_FREEZE (the panel's Blend-param/quality, Load/Save and Freeze), and the 10 ADC channels listed in section 2 (7 pots, with POSITION and DENSITY pot+CV summed in analog) — [ui.h](https://github.com/pichenettes/eurorack/blob/master/clouds/ui.h), [adc.h](https://github.com/pichenettes/eurorack/blob/master/clouds/drivers/adc.h)
-- Clouds' 4 quality/buffer settings and 4 alternative modes ("pitch shifter/time stretcher", "looping delay", "spectral madness") come from MI firmware 1.x. Skies' QSG reproduces them with the same buffer lengths — [MI Clouds manual](https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/manual/), [Skies QSG](https://cdn-media.empowertribe.com/793227fb395f4263a10080bc4c5cfec4/QSG_BE_0720-ADM_SKIES_67x125mm_WW_2025-01-23_Rev.1.pdf)
+- Clouds has 4 quality settings with up to 8 s at the lowest-quality µ-law setting (per MI manual). Skies' QSG gives the same four settings and 1/2/4/8 s buffer lengths; Clouds' alternative modes (pitch-shift/time-stretch, looping delay, spectral) are well known but were not re-verified against the MI manual text in this session — [MI Clouds manual](https://pichenettes.github.io/mutable-instruments-documentation/modules/clouds/manual/), [Skies QSG](https://cdn-media.empowertribe.com/793227fb395f4263a10080bc4c5cfec4/QSG_BE_0720-ADM_SKIES_67x125mm_WW_2025-01-23_Rev.1.pdf)
 - Retailers describe the module as corresponding exactly to the original apart from the colour scheme and knobs (snippet) — [keymodsynth](https://www.keymodsynth.com/product/behringer-skies/)
 
 ### Inferences
@@ -170,7 +170,7 @@ Skies publishes IO specs (AC-coupled audio inputs at 22 kΩ, AC-coupled outputs 
 
 ### Inferences
 - Identical gain range, input-gain-pot topology (stereo gain knob), and copied power figures point to Skies keeping Clouds' analog IO architecture (codec + op-amp IO). That is inference only.
-- A 1 kΩ output impedance is high for Eurorack (MI-style outputs are usually around 1 kΩ series too). Output-level mods would follow the Clouds approach: change the output op-amp gain resistors. On Skies you would have to find the equivalent resistors on the PCB yourself.
+- The 1 kΩ output impedance is a conventional series-protection value for Eurorack outputs. Output-level mods would follow the Clouds approach: change the output op-amp gain resistors. On Skies you would have to find the equivalent resistors on the PCB yourself.
 
 ### Gaps
 - Measured Skies output level (Vpp) and input clipping level: not published, no measurements found.
