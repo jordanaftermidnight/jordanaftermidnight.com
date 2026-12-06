@@ -1,0 +1,18 @@
+diff --git a/stages/ui.cc b/stages/ui.cc
+index ee03274..9655ed4 100755
+--- a/stages/ui.cc
++++ b/stages/ui.cc
+@@ -220,6 +220,13 @@ void Ui::UpdateLEDs() {
+       }
+     }
+   }
++  // Custom-build signature (firmware/patches/steps-hello-*.patch): for the
++  // first 1.5 s after power-up a single green slider LED runs left to right,
++  // so you can tell at a glance that your own build is the one running.
++  if (system_clock.milliseconds() < 1500) {
++    size_t i = (system_clock.milliseconds() >> 8) % kNumChannels;
++    leds_.set(LED_GROUP_SLIDER + i, LED_COLOR_GREEN);
++  }
+   leds_.Write();
+ }
+ 

@@ -1,0 +1,12 @@
+diff --git a/linker_scripts/stm32f4xx_flash_application_large.ld b/linker_scripts/stm32f4xx_flash_application_large.ld
+index a13c2bf..2e31e2b 100644
+--- a/linker_scripts/stm32f4xx_flash_application_large.ld
++++ b/linker_scripts/stm32f4xx_flash_application_large.ld
+@@ -44,6 +44,7 @@ SECTIONS
+     *(.glue_7t)
+     KEEP (*(.init))
+     KEEP (*(.fini))
++    *(.ARM.exidx* .gnu.linkonce.armexidx.*)  /* newer GCC: keep unwind index before _etext */
+     . = ALIGN(16);
+      _etext = .;
+      _sidata = _etext;

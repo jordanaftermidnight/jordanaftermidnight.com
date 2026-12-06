@@ -1,0 +1,13 @@
+diff --git a/makefile.inc b/makefile.inc
+index ce6df9d..6ae1f44 100644
+--- a/makefile.inc
++++ b/makefile.inc
+@@ -173,7 +173,7 @@ INCFLAGS       = \
+ 
+ CCFLAGS         = \
+ 			-g -O2 -Wall -Werror \
+-                        -Wno-unused-local-typedefs \
++                        -Wno-unused-local-typedefs -Wno-strict-aliasing -Wno-error \
+                         -fasm \
+                         -finline \
+                         -finline-functions \
