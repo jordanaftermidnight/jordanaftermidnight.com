@@ -5,7 +5,7 @@ interface Props { project: Project; }
 const { project } = Astro.props;
 ---
 
-<a class="project" href={project.repo} target="_blank" rel="noopener">
+<a class="project" href={project.page ?? project.repo} {...(project.page ? {} : { target: "_blank", rel: "noopener" })}>
   <div class="pin-header" aria-hidden="true"></div>
   <div class="project-head">
     <span class="designator">{project.designator}</span>
