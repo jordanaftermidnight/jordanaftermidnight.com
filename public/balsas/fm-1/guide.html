@@ -192,6 +192,9 @@
 .fm video{width:100%;border:1px solid var(--line);background:#000;display:block}
 .fm .chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem;margin-top:1rem}
 .fm .chapters div{border:1px solid var(--line);background:var(--panel);padding:.6rem .7rem;font-size:.85rem}.fm audio{width:100%;height:32px;margin-top:.4rem}
+.sitebar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:1.4rem;padding:.75rem max(1.25rem,calc((100vw - 64rem)/2));background:var(--bg);border-bottom:1px solid var(--line);font:600 .78rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.sitebar a{color:var(--dim);text-decoration:none}.sitebar a:hover,.sitebar a[aria-current]{color:var(--accent)}.sitebar .home{color:var(--text)}.sitebar .sp{flex:1}
+.sitebar-space{height:2.9rem}html{scroll-padding-top:3.4rem}@media print{.sitebar,.sitebar-space{display:none}}
 .fm .panelbox{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(16rem,1fr);gap:1.2rem;align-items:start}
 @media(max-width:800px){.fm .panelbox{grid-template-columns:1fr}}
 .fm #panel{width:100%;height:auto;display:block;background:#0d0e16;border:1px solid var(--line)}
@@ -219,7 +222,7 @@ body.fsopen{overflow:hidden}
 .fm table{border-collapse:collapse;width:100%;font-size:.92rem}.fm td,.fm th{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}.fm th{color:var(--dim);font-weight:600}
 .fm footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.6rem 0 4rem;color:var(--dim);font-size:.88rem}
 body{padding:2rem 1.25rem 5rem;max-width:46rem;margin:0 auto;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,sans-serif}table{display:block;overflow-x:auto}nav#TOC{border:1px solid var(--line);background:var(--panel);padding:.8rem 1rem;font-size:.88rem}a{color:var(--accent)}code{font:.88rem ui-monospace,Menlo,monospace}</style></head>
-<body class="fm" style="margin:0 auto">
+<body class="fm" style="margin:0 auto"><div class="sitebar" role="navigation" aria-label="Site"><a class="home" href="/">&larr; jordanaftermidnight</a><span class="sp"></span><a href="/balsas/">Balsas</a><a href="/balsas/fm-1/" aria-current="page">Balsas Groovebox</a></div><div class="sitebar-space"></div>
 <header id="title-block-header">
 <h1 class="title">Balsas Groovebox: guide</h1>
 </header>
