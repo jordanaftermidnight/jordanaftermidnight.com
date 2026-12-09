@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Balsas Groovebox: guide</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<style>
+:root{--bg:#08080f;--panel:#10111a;--text:#d8dae3;--dim:#8b8fa3;--line:#262837;--accent:#00d4ff;--gold:#c19a6b;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f6f5f1;--panel:#fff;--text:#1a1b24;--dim:#5d6072;--line:#d6d4cc;--accent:#006f8f;--gold:#8a5f2c;color-scheme:light}}
+.fm{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.fm *{box-sizing:border-box}.fm a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}.fm a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.fm .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.fm .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.fm header.hero{padding:3rem 0 2rem;border-bottom:1px solid var(--line)}
+.fm .heroflex{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.fm .heroimg{width:240px;height:240px;border:1px solid var(--line);image-rendering:pixelated;background:#000;flex:none}
+.fm h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.02;letter-spacing:-.02em;margin:0}
+.fm .sub{font:600 .8rem/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1rem 0 0}
+.fm .lead{color:var(--dim);max-width:34rem;margin:1.1rem 0 0}
+.fm .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.fm .btn{display:inline-block;padding:.65rem 1.1rem;border:1px solid var(--accent);color:var(--text);font:600 .85rem ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.fm .btn.solid{background:var(--accent);color:#08080f}.fm .btn:hover{border-bottom-color:var(--accent);filter:brightness(1.15)}
+.fm h2{font:600 1.2rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;margin:3.2rem 0 .9rem}.fm h2::before{content:"/ ";color:var(--gold)}
+.fm h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:1.6rem 0 .4rem}
+.fm p{margin:.8rem 0}.fm ul{padding-left:1.2rem}.fm li{margin:.3rem 0}
+.fm video{width:100%;border:1px solid var(--line);background:#000;display:block}
+.fm .chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.7rem;margin-top:1rem}
+.fm .chapters div{border:1px solid var(--line);background:var(--panel);padding:.6rem .7rem;font-size:.85rem}.fm audio{width:100%;height:32px;margin-top:.4rem}
+.fm .panelbox{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(16rem,1fr);gap:1.2rem;align-items:start}
+@media(max-width:800px){.fm .panelbox{grid-template-columns:1fr}}
+.fm #panel{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line)}
+.fm #panel .c{cursor:pointer}.fm #panel .c:focus{outline:none}
+.fm #panel .c rect.f,.fm #panel .c circle.f{fill:#222536;stroke:var(--line);stroke-width:2}
+.fm #panel .c.key rect.f{fill:#dedcd2}.fm #panel .c.black rect.f{fill:#171822}
+.fm #panel .c:hover .f,.fm #panel .c:focus .f,.fm #panel .c.on .f{stroke:var(--accent);stroke-width:3}.fm #panel .c.on .f{fill:#0c3a47}.fm #panel .c.on.key .f{fill:#9fe9ff}
+.fm #panel text{font:11px ui-monospace,Menlo,monospace;fill:var(--dim);pointer-events:none}.fm #panel .c.on text{fill:var(--accent)}
+.fm .fsbtn{margin:0 0 .8rem}.fm .fsclose{display:none}
+.fm .panelbox.full{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:row;align-items:stretch;gap:.5rem;padding:max(.5rem,env(safe-area-inset-top)) max(.5rem,env(safe-area-inset-right)) max(.5rem,env(safe-area-inset-bottom)) max(.5rem,env(safe-area-inset-left));overflow:hidden;height:100dvh}
+.fm .panelbox.full #panelwrap{flex:1 1 0;min-width:0;min-height:0;display:flex}.fm .panelbox.full #panel{flex:1;min-width:0;min-height:0;height:100%;border:0}
+.fm .panelbox.full #info{flex:0 0 28%;min-height:0;max-height:none;overflow:auto;padding:.5rem .7rem;font-size:.72rem;line-height:1.35}.fm .panelbox.full #info h3{font-size:.85rem;margin:.1rem 0 .3rem}.fm .panelbox.full #info dt{font-size:.7rem;margin-top:.4rem}.fm .panelbox.full #info dd{margin:0}.fm .panelbox.full #info img{display:none}
+.fm .panelbox.full .fsclose{display:block;position:absolute;bottom:max(.5rem,env(safe-area-inset-bottom));right:max(.5rem,env(safe-area-inset-right));z-index:2;padding:.3rem .7rem;font-size:.8rem}
+@media(orientation:portrait) and (max-width:700px){.fm .panelbox.full:not(.norot){inset:auto;top:0;left:0;width:100dvh;height:100dvw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
+body.fsopen{overflow:hidden}
+.fm #info{border:1px solid var(--line);background:var(--panel);padding:1rem 1.1rem;min-height:12rem}
+.fm #info h3{margin:0 0 .5rem;color:var(--accent)}.fm #info dt{color:var(--gold);font:600 .78rem ui-monospace,Menlo,monospace;margin-top:.5rem;text-transform:uppercase}.fm #info dd{margin:0 0 .1rem}
+.fm #info img{width:100%;max-width:240px;image-rendering:pixelated;border:1px solid var(--line);margin-top:.9rem;background:#000;display:block}
+.fm .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.fm .shots figure{margin:0;border:1px solid var(--line);background:var(--panel);padding:.8rem}.fm .shots img{width:100%;image-rendering:pixelated;background:#000;border:1px solid var(--line)}
+.fm figcaption{font-size:.85rem;color:var(--dim);margin-top:.6rem}.fm figcaption b{color:var(--text);display:block;font:600 .8rem ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em}
+.fm .warn{border-left:3px solid var(--gold);background:var(--panel);padding:.8rem 1rem;margin:1rem 0}
+.fm code,.fm pre{font:.88rem ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--line)}.fm code{padding:.05rem .3rem}.fm pre{padding:.8rem 1rem;overflow:auto}
+.fm table{border-collapse:collapse;width:100%;font-size:.92rem}.fm td,.fm th{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}.fm th{color:var(--dim);font-weight:600}
+.fm footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.6rem 0 4rem;color:var(--dim);font-size:.88rem}
+body{padding:2rem 1.25rem 5rem;max-width:46rem;margin:0 auto;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,sans-serif}table{display:block;overflow-x:auto}nav#TOC{border:1px solid var(--line);background:var(--panel);padding:.8rem 1rem;font-size:.88rem}a{color:var(--accent)}code{font:.88rem ui-monospace,Menlo,monospace}</style></head>
+<body class="fm" style="margin:0 auto">
+<header id="title-block-header">
+<h1 class="title">Balsas Groovebox: guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#fm-1-groovebox-user-guide"
+id="toc-fm-1-groovebox-user-guide">FM-1 groovebox: user guide</a>
+<ul>
+<li><a href="#the-panel" id="toc-the-panel">The panel</a></li>
+<li><a href="#parts" id="toc-parts">Parts</a></li>
+<li><a href="#playing" id="toc-playing">Playing</a></li>
+<li><a href="#pages-of-a-synth-part"
+id="toc-pages-of-a-synth-part">Pages of a synth part</a></li>
+<li><a href="#drums" id="toc-drums">Drums</a></li>
+<li><a href="#sequencer" id="toc-sequencer">Sequencer</a></li>
+<li><a href="#arpeggiator-and-chords"
+id="toc-arpeggiator-and-chords">Arpeggiator and chords</a></li>
+<li><a href="#effects" id="toc-effects">Effects</a></li>
+<li><a href="#tempo" id="toc-tempo">Tempo</a></li>
+<li><a href="#the-glo-page" id="toc-the-glo-page">The GLO page</a></li>
+<li><a href="#sounds-and-sets-where-things-are-kept"
+id="toc-sounds-and-sets-where-things-are-kept">Sounds and sets: where
+things are kept</a></li>
+<li><a href="#the-save-menu" id="toc-the-save-menu">The SAVE
+menu</a></li>
+<li><a href="#undo" id="toc-undo">Undo</a></li>
+<li><a href="#midi" id="toc-midi">MIDI</a></li>
+<li><a href="#the-song-chain" id="toc-the-song-chain">The song
+chain</a></li>
+<li><a href="#drum-kits" id="toc-drum-kits">Drum kits</a></li>
+<li><a href="#if-the-screen-says-one-core"
+id="toc-if-the-screen-says-one-core">If the screen says ONE
+CORE</a></li>
+<li><a href="#if-a-save-fails-and-starting-again-from-nothing"
+id="toc-if-a-save-fails-and-starting-again-from-nothing">If a save
+fails, and starting again from nothing</a></li>
+<li><a href="#installing-and-recovery"
+id="toc-installing-and-recovery">Installing and recovery</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="fm-1-groovebox-user-guide">FM-1 groovebox: user guide</h1>
+<p>Six parts (drums and five synths), a shared delay, reverb and chorus,
+played from the FM-1 or over MIDI.</p>
+<h2 id="the-panel">The panel</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MASTER</strong></td>
+<td>Volume.</td>
+</tr>
+<tr>
+<td><strong>SELECT</strong></td>
+<td>Depends on the page: filter envelope amount, turning pages, a menu
+choice.</td>
+</tr>
+<tr>
+<td><strong>ALGORITHM</strong></td>
+<td>Shape on parts 2 to 4. In the SAVE menu: the action.</td>
+</tr>
+<tr>
+<td><strong>K1 to K4</strong></td>
+<td>The four settings shown on screen, top to bottom.</td>
+</tr>
+<tr>
+<td><strong>PRESETS</strong></td>
+<td>The part's sound, or the drum kit. In the SAVE menu: the place.</td>
+</tr>
+<tr>
+<td><strong>HOME</strong></td>
+<td>Press: back to the home page, or cancel. Hold: load a set.</td>
+</tr>
+<tr>
+<td><strong>SAVE</strong></td>
+<td>Opens the SAVE menu; press again to carry it out.</td>
+</tr>
+<tr>
+<td><strong>ENV</strong></td>
+<td>Envelope pages. On GLO: redo.</td>
+</tr>
+<tr>
+<td><strong>LFO</strong></td>
+<td>LFO page.</td>
+</tr>
+<tr>
+<td><strong>FX</strong></td>
+<td>Effect pages.</td>
+</tr>
+<tr>
+<td><strong>SEL</strong></td>
+<td>Synth parts: filter type and level. Drums: held, the second set of
+knobs. On GLO: undo.</td>
+</tr>
+<tr>
+<td><strong>GLO</strong></td>
+<td>Key, scale, tempo, saving, undo.</td>
+</tr>
+<tr>
+<td><strong>EDIT</strong></td>
+<td>Held: the black keys become functions.</td>
+</tr>
+<tr>
+<td><strong>OCT-, OCT+</strong></td>
+<td>Octave down and up, three each way. Press both together for no
+shift. Hold both 5 s: update mode.</td>
+</tr>
+<tr>
+<td><strong>SEQ</strong></td>
+<td>The step view of the sequencer.</td>
+</tr>
+<tr>
+<td><strong>PLAY/STOP</strong></td>
+<td>Starts and stops the sequencer; its light is green while it
+runs.</td>
+</tr>
+<tr>
+<td><strong>ARP</strong></td>
+<td>The arpeggiator's pages (the REST button while step record is
+on).</td>
+</tr>
+<tr>
+<td><strong>REC</strong></td>
+<td>Arms recording; red while armed.</td>
+</tr>
+</tbody>
+</table>
+<p>A knob turned past the middle (64) of its range rests there on the
+way: it is neutral for several settings. A quick spin goes straight
+past.</p>
+<p>Press a page's button again to leave it. Lights: white keys and
+buttons glow; what is held or open is fully lit.</p>
+<h2 id="parts">Parts</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Choose with</th>
+<th>Voices</th>
+<th>MIDI channel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drums</td>
+<td>EDIT + OP1</td>
+<td>8 lanes</td>
+<td>10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>EDIT + OP2</td>
+<td>1</td>
+<td>11</td>
+</tr>
+<tr>
+<td>3</td>
+<td>EDIT + OP3</td>
+<td>1</td>
+<td>12</td>
+</tr>
+<tr>
+<td>4</td>
+<td>EDIT + OP4</td>
+<td>4, or 1</td>
+<td>1 to 8</td>
+</tr>
+<tr>
+<td>5 (wavetable)</td>
+<td>EDIT + OP5</td>
+<td>1</td>
+<td>13</td>
+</tr>
+<tr>
+<td>6 (Bytebeat)</td>
+<td>EDIT + OP6</td>
+<td>1</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p>The top line of the screen shows the parts, with yours marked. With
+EDIT held:</p>
+<ul>
+<li><strong>PIT</strong> opens the pitch page.</li>
+<li><strong>MONO</strong> and <strong>POLY</strong> set part 4 to one
+voice or four, while part 4 is the selected one.</li>
+</ul>
+<h2 id="playing">Playing</h2>
+<p>The keys play the selected synth part at one strength. On the drums,
+the first eight white keys play kick, snare, closed hat, open hat, clap,
+tom, cymbal and rim.</p>
+<p><strong>Key and scale</strong> (GLO) apply to the synth parts, from
+the keys and from MIDI:</p>
+<ul>
+<li><strong>SNAP:</strong> a note outside the scale moves to the nearest
+one in it.</li>
+<li><strong>FOLD:</strong> the white keys play the scale note by note
+from the root, and the black keys are silent. Over MIDI, notes snap as
+above.</li>
+</ul>
+<p>Scales: chromatic (off), major, minor, dorian, pentatonic major and
+minor, blues, whole tone, harmonic minor, phrygian, lydian,
+mixolydian.</p>
+<h2 id="pages-of-a-synth-part">Pages of a synth part</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>K1</th>
+<th>K2</th>
+<th>K3</th>
+<th>K4</th>
+<th>SELECT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td>cutoff</td>
+<td>resonance</td>
+<td>see below</td>
+<td>see below</td>
+<td>filter envelope amount</td>
+</tr>
+<tr>
+<td>ENV 1/2 (volume)</td>
+<td>attack</td>
+<td>decay</td>
+<td>sustain</td>
+<td>release</td>
+<td>to page 2</td>
+</tr>
+<tr>
+<td>ENV 2/2 (filter)</td>
+<td>envelope amount</td>
+<td>envelope decay</td>
+<td></td>
+<td></td>
+<td>back to page 1</td>
+</tr>
+<tr>
+<td>LFO</td>
+<td>wave</td>
+<td>speed</td>
+<td>depth</td>
+<td>target</td>
+<td></td>
+</tr>
+<tr>
+<td>SEL (filter and level)</td>
+<td>low, band or high pass</td>
+<td>level</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>EDIT + PIT (pitch)</td>
+<td>octave</td>
+<td>semitones</td>
+<td>glide</td>
+<td>bend range</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>LFO waves: triangle, saw, square, sample and hold. Targets: pitch,
+cutoff, timbre, volume.</p>
+<p>On the home page, <strong>ALGORITHM</strong> picks the shape of parts
+2 to 4, and K3 and K4 take that shape's names:</p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>K3</th>
+<th>K4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analog</td>
+<td>morph</td>
+<td>width</td>
+</tr>
+<tr>
+<td>PM</td>
+<td>index</td>
+<td>ratio</td>
+</tr>
+<tr>
+<td>Fold</td>
+<td>gain</td>
+<td>offset</td>
+</tr>
+<tr>
+<td>Warp</td>
+<td>amount</td>
+<td>bend</td>
+</tr>
+<tr>
+<td>Reso</td>
+<td>reso</td>
+<td>window</td>
+</tr>
+<tr>
+<td>Formant</td>
+<td>vowel</td>
+<td>shift</td>
+</tr>
+<tr>
+<td>Part 5, wavetable</td>
+<td>position</td>
+<td>bright</td>
+</tr>
+<tr>
+<td>Part 6, Bytebeat</td>
+<td>formula</td>
+<td>shift</td>
+</tr>
+</tbody>
+</table>
+<h2 id="drums">Drums</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>K1</th>
+<th>K2</th>
+<th>K3</th>
+<th>K4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td>level</td>
+<td>tune</td>
+<td>decay</td>
+<td>filter</td>
+</tr>
+<tr>
+<td>Home, SEL held</td>
+<td>drive</td>
+<td>sweep</td>
+<td>crunch</td>
+<td>delay send</td>
+</tr>
+</tbody>
+</table>
+<p>The knobs change the lane you hit last. <strong>PRESETS</strong>
+picks the kit.</p>
+<h2 id="sequencer">Sequencer</h2>
+<p><strong>PLAY/STOP</strong> runs the pattern, from any page. It
+follows the tempo of GLO (or of MIDI clock). <strong>SEQ</strong> opens
+the step view, and <strong>SEQ</strong>, <strong>HOME</strong> or
+another page button leaves it (on the drums only SEQ, HOME, GLO, FX and
+SAVE do). The pattern keeps playing, and the keys play notes again.</p>
+<p><strong>In the step view the 16 white keys are the 16 steps</strong>
+of a page. A lit key is a step that is on; the key of the step that is
+playing flips as it passes. The black keys do not play.</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switch a step on or off</td>
+<td>Tap its key. A new step gets the last note you set (middle C to
+start with).</td>
+</tr>
+<tr>
+<td>Set a step's note</td>
+<td>Hold the step, then press any other key: that note.</td>
+</tr>
+<tr>
+<td>Make a chord (part 4)</td>
+<td>Hold the step and press the notes one after another; press one again
+to take it out. Up to four.</td>
+</tr>
+<tr>
+<td>Drums: choose the lane</td>
+<td>Press one of the first eight black keys (the lit one is
+chosen).</td>
+</tr>
+<tr>
+<td>Drums: switch a hit on or off</td>
+<td>Tap a step key; it belongs to the chosen lane.</td>
+</tr>
+<tr>
+<td>Choose the part</td>
+<td>EDIT + OP2 to OP6, or OP1 for the drums, as always. Each part has
+its own steps.</td>
+</tr>
+<tr>
+<td>Change page</td>
+<td><strong>SELECT</strong> (pages of 16 steps, up to 4). OCT- and OCT+
+keep moving the octave of the notes you set, in the step view too.</td>
+</tr>
+<tr>
+<td>Length of this lane</td>
+<td>K1 (1 to 64 steps). The parts may differ in length; the drums have
+one length for all eight sounds.</td>
+</tr>
+<tr>
+<td>Swing</td>
+<td>K2 (50 to 75): every second step later.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hold a step to shape it.</strong> The step must be on. While
+you hold it, the screen shows its settings (VEL, LEN, P for probability,
+R for ratchet, N for nudge, and its first lock).</p>
+<table>
+<thead>
+<tr>
+<th>Hold the step and</th>
+<th>To set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>turn ALGORITHM</td>
+<td>velocity</td>
+</tr>
+<tr>
+<td>turn SELECT</td>
+<td>length (not on drums: a hit has none)</td>
+</tr>
+<tr>
+<td>turn PRESETS</td>
+<td>probability: how often the step plays (100 always)</td>
+</tr>
+<tr>
+<td>hold SEL and turn ALGORITHM</td>
+<td>ratchet: 1 to 4 hits in the step</td>
+</tr>
+<tr>
+<td>hold SEL and turn SELECT</td>
+<td>nudge: the step plays a little early or late (up to 11 ticks)</td>
+</tr>
+<tr>
+<td>turn K1 to K4</td>
+<td><strong>lock</strong> that setting for this step</td>
+</tr>
+<tr>
+<td>press SEQ</td>
+<td>put the step's settings and locks back to the defaults</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>lock</strong> gives a setting a different value on that
+step only: a cutoff, a decay, a drum's tune. K1 to K4 lock what they do
+on the page you came from (HOME's cutoff, resonance, timbre and colour;
+the envelope page's four; FX sends; on the drums the lane's knobs, with
+SEL for the second layer). A synth step holds up to 4 locks, a drum hit
+2. The value returns to the sound's own when the next step of that lane
+plays without that lock, and when you stop.</p>
+<p><strong>Recording.</strong> <strong>REC</strong> arms recording (it
+is red). <strong>K3</strong> in the step view sets the <strong>quantize
+grid</strong>: <strong>1/4</strong>, <strong>1/8</strong>,
+<strong>1/16</strong> (the default) or <strong>FREE</strong>. On a grid,
+each note goes to the nearest step of that grid (1/8 means every second
+step, 1/4 every fourth) with no nudge. FREE keeps your timing as nudge.
+<strong>EDIT + REC quantizes</strong> the selected part (or all the drum
+lanes): the nudge of every step is taken out, so the pattern sits on the
+grid. <strong>EDIT + SEQ</strong> undoes it.</p>
+<p><strong>Count-in.</strong> In the step view, <strong>PRESETS</strong>
+sets the count-in: <strong>OFF</strong>, <strong>1 BAR</strong> or
+<strong>2 BARS</strong> (shown as IN -, IN 1, IN 2 at the end of the
+last line). With REC armed, <strong>PLAY</strong> then counts the bars
+first (a click on every beat, a stronger one on the first of each bar,
+the screen counting the beats down) and the pattern starts at step 1
+when the count ends. Keys played during the count are not recorded.
+<strong>PLAY</strong> again, or a panic, cancels the count. Without REC
+armed, or with the count-in off, PLAY starts at once as before, and so
+does a start from the Push (it has its own count). The click is the
+kit's last lane (the rim); the count follows the tempo and the MIDI
+clock. The setting is saved.</p>
+<ul>
+<li><strong>While the pattern plays:</strong> play keys on any page
+except the step view; each goes to the nearest step of the part (or the
+drums lane), and <strong>how long you hold the key is the note's
+length</strong> (up to two beats). Turn a knob and the setting is
+written as a lock on the step under the playhead, if that step is
+on.</li>
+<li><strong>While stopped (step record):</strong> REC blinks. Each key
+you play writes the cursor's step and moves on; the cursor blinks in the
+step view. <strong>ARP</strong> is a rest. A stop puts the cursor back
+at step 1. Ties are not there yet.</li>
+</ul>
+<p>Recording over a step replaces its note; its other settings stay.</p>
+<p><strong>Randomise (the pattern).</strong> <strong>ALGORITHM</strong>
+in the step view, with no step held, sets how much chance moves the
+pattern, 0 to 100: an on step drops out now and then, and an empty step
+now and then plays one of that lane's own notes (a drum lane plays an
+extra hit). The pattern itself is never changed, the amount is saved
+with it, and 0 plays it exactly as written.</p>
+<p><strong>Clearing.</strong> <strong>EDIT + PLAY</strong> clears the
+selected part's steps (or all eight drum lanes): empty steps, lengths
+and swing stay, the screen says TRACK CLEARED, and <strong>EDIT +
+SEQ</strong> brings it back. To empty the whole pattern, use
+<strong>SAVE</strong>, SELECT on PATTERN, ALGORITHM on INIT,
+<strong>SAVE</strong>.</p>
+<p>The screen shows the tempo, the part or lane, the page and length,
+the record mode and the held step.</p>
+<p>Following a clock: the sequencer ticks stay locked to MIDI clock, not
+only to its tempo, so it does not drift.</p>
+<p>While the sequencer runs, <strong>nothing is written to
+memory</strong> (saves, the autosave, kit uploads): the pause would
+stall the pattern. They wait for STOP. A note you play on a part the
+pattern also plays shares its voice: the same pitch from both ends each
+other, and the sustain pedal holds the pattern's notes too.</p>
+<p>CC 120 (all sound off) stops the sequencer; CC 123 and a USB unplug
+only let the notes go.</p>
+<p><strong>Sync (K4 in the step view).</strong> OWN: the sequencer keeps
+its own steady clock at the tempo in use. CLOCK: its ticks stay locked
+to incoming MIDI clock (the default). CLOCK+START: also, a MIDI
+<strong>Start</strong> from Push starts the pattern (again from the top
+if it was running), <strong>Continue</strong> starts it if it is
+stopped, and <strong>Stop</strong> stops it. Only the input that is
+sending the clock counts. The sync and the record mode are the
+instrument's own: loading a set does not change them.</p>
+<h3 id="keeping-patterns">Keeping patterns</h3>
+<ul>
+<li><strong>The pattern you are working on is kept
+automatically</strong>, like the instrument's state: about 3 seconds
+after your last change, once nothing is playing (the pattern running
+counts as playing, so it is written when you stop). It is there after
+power off.</li>
+<li><strong>Every set carries its own pattern.</strong> Saving a set
+saves the pattern as it is when you press SAVE (even if it plays; it is
+written when the music stops). Loading a set, by the menu or HOME + key,
+loads its pattern. A set saved before patterns existed has none: loading
+it leaves your pattern alone.</li>
+<li><strong>The pattern bank:</strong> SAVE, SELECT on
+<strong>PATTERN</strong>, ALGORITHM for SAVE, LOAD, CLEAR or INIT,
+PRESETS picks one of 16 places (BANK 01 to 16). SAVE keeps the pattern
+as it is now. LOAD brings one into the instrument without touching the
+sounds. INIT empties the pattern you work on. Saving, like everything
+written to memory, waits for the music to stop.</li>
+<li><strong>Undo for the pattern:</strong> loading a set or a bank
+place, and INIT, keep the pattern you had. <strong>EDIT + SEQ</strong>
+brings it back; press again to go forward. This is one step and is
+separate from undo on GLO (which does not bring patterns back).</li>
+<li>A pattern too full to keep (about 4 KB packed: every step of every
+part at full detail) says <strong>PATTERN TOO FULL</strong>. Saving a
+set then keeps its sounds and drops its pattern (the set's old pattern
+is erased, so that old pattern never stands under new sounds); saving a
+bank place is refused. Normal patterns are far below it.</li>
+</ul>
+<h2 id="arpeggiator-and-chords">Arpeggiator and chords</h2>
+<p><strong>ARP</strong> opens the arpeggiator's page for the selected
+synth part (parts 2 to 6; the drums have none). Press it again or
+<strong>HOME</strong> to leave. <strong>SELECT</strong> turns the three
+pages. ARP is lit while its page is open, and while this part's arp is
+on. The arp plays the notes you hold on the keys, and notes that arrive
+by MIDI on that part's channel (from Push, for instance). It does not
+touch the sequencer's own notes.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>K1</th>
+<th>K2</th>
+<th>K3</th>
+<th>K4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MODE</td>
+<td>RATE</td>
+<td>OCTAVES</td>
+<td>GATE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SWING</td>
+<td>PROB</td>
+<td>RANDOM</td>
+<td>LATCH</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CHORD</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>MODE:</strong> OFF (the arp is off), UP, DOWN, UPDN (up then
+down), RAND, ORDER (the order you pressed the keys).</li>
+<li><strong>RATE:</strong> 1/4, 1/8, 1/8T, 1/16 (the default), 1/16T,
+1/32.</li>
+<li><strong>OCTAVES:</strong> 1 to 4: the held notes are repeated that
+many octaves up.</li>
+<li><strong>GATE:</strong> how long each note lasts in its step, 5 to
+100 percent (100 joins the steps).</li>
+<li><strong>SWING:</strong> every second step later, 50 to 75.
+<strong>PROB:</strong> the chance a step plays, 0 to 100. A step that
+fails is a rest.</li>
+<li><strong>RANDOM:</strong> the chance that a step plays a random note
+from what is held (with its octaves) instead of the next one. 0 is the
+plain pattern.</li>
+<li><strong>LATCH:</strong> the notes keep playing after you let go,
+until you press new keys.</li>
+<li><strong>CHORD:</strong> each key you press stands for a chord: MAJ,
+MIN, 7, MIN7, MAJ7, SUS2, SUS4, DIM or 5 (a power chord). On
+<strong>part 4</strong> (switched to POLY) the chord simply sounds
+together, with or without the arp. On the one-voice parts a chord is
+only heard through the arp, which plays its notes in turn; with the arp
+off they play only the key you pressed.</li>
+</ul>
+<p>It keeps time with the tempo: while the sequencer runs, the arp's
+steps fall on the sequencer's ticks; otherwise it runs on its own clock
+at the GLO tempo, locked to MIDI clock from Push when that arrives. The
+first key you press starts it on the next step. The settings are saved
+with the set and the autosave, not with a sound. Changing MODE, LATCH or
+CHORD, loading a set, all sound off (CC 120 or 123) and a USB unplug end
+every note the arp started.</p>
+<h2 id="effects">Effects</h2>
+<p>One delay, one reverb and one chorus are shared. Each part chooses
+how much it sends to each. <strong>FX</strong> opens page 1;
+<strong>SELECT</strong> turns the pages.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>K1</th>
+<th>K2</th>
+<th>K3</th>
+<th>K4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, sends of this part</td>
+<td>delay</td>
+<td>reverb</td>
+<td>chorus</td>
+<td></td>
+</tr>
+<tr>
+<td>2, delay</td>
+<td>time</td>
+<td>feedback</td>
+<td>filter</td>
+<td>level</td>
+</tr>
+<tr>
+<td>3, reverb</td>
+<td>size</td>
+<td>damping</td>
+<td>from delay</td>
+<td>level</td>
+</tr>
+<tr>
+<td>4, chorus</td>
+<td>speed</td>
+<td>depth</td>
+<td></td>
+<td>level</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Time</strong> is a note value: 1/32, 1/16T, 1/16, 1/8T,
+1/16D, 1/8, 1/4T, 1/8D, 1/4, 1/4D, 1/2. A value longer than 3 seconds is
+halved, and the screen says so.</li>
+<li><strong>Feedback</strong> near the top makes the echoes feed
+themselves. Turn it down to let them die.</li>
+<li><strong>Filter:</strong> in the middle it does nothing; to the left
+each echo gets darker, to the right thinner.</li>
+<li><strong>From delay</strong> sends the echoes into the reverb.</li>
+<li><strong>Drums:</strong> page 1 sets reverb and chorus for the whole
+kit (K2, K3). Delay is set lane by lane: drum home page, SEL + K4.</li>
+</ul>
+<h2 id="tempo">Tempo</h2>
+<p>The delay follows <strong>MIDI clock</strong> from USB or the TRS
+jack, from whichever sends first. Without clock it follows the
+<strong>BPM</strong> on GLO (40 to 240). When clock stops, its last
+tempo stays until you turn the BPM knob, load or INIT a set, or
+undo.</p>
+<h2 id="the-glo-page">The GLO page</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>key</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>scale</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>SNAP or FOLD</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>BPM ("EXT" when it comes from MIDI clock)</td>
+</tr>
+<tr>
+<td>SELECT</td>
+<td>SAVE WAITS: NOTES or ECHOES</td>
+</tr>
+<tr>
+<td>SEL</td>
+<td>undo</td>
+</tr>
+<tr>
+<td>ENV</td>
+<td>redo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sounds-and-sets-where-things-are-kept">Sounds and sets: where
+things are kept</h2>
+<p><strong>A sound</strong> is one synth part's settings, its sends
+included. <strong>A set</strong> is the whole instrument: all parts,
+drums, effects, tempo and scale.</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pick a sound</td>
+<td>Turn <strong>PRESETS</strong>. First the built-in ones, then yours
+(<strong>U01</strong>...).</td>
+</tr>
+<tr>
+<td>Save a sound</td>
+<td><strong>SAVE</strong>, SELECT on SOUND, PRESETS picks the place,
+<strong>SAVE</strong>.</td>
+</tr>
+<tr>
+<td>Load your sound from the menu</td>
+<td><strong>SAVE</strong>, ALGORITHM on LOAD, PRESETS picks the place,
+<strong>SAVE</strong>.</td>
+</tr>
+<tr>
+<td>Load a set</td>
+<td>Hold <strong>HOME</strong> and press one of the first eight white
+keys. Lit keys hold a set.</td>
+</tr>
+<tr>
+<td>Save a set</td>
+<td><strong>SAVE</strong>, SELECT on SET, PRESETS picks 1 to 8,
+<strong>SAVE</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Parts 2 to 4 share 32 built-in sounds and 32 places of your own. Part
+5 and part 6 each have 16 and 16. Sound 01 in every list is
+<strong>INIT</strong>, a plain starting sound.</p>
+<p><strong>00 EDITED:</strong> if you change a sound and turn to another
+without saving, the changed one waits at position 00. It is replaced the
+next time you change a different sound and turn away. A <code>*</code>
+after a name means it has been changed.</p>
+<p><strong>Autosave:</strong> the instrument remembers where you left
+it. It writes about 3 seconds after your last change, once no notes are
+playing. While echoes ring it waits for them, but after 15 seconds
+without notes it writes anyway.</p>
+<h2 id="the-save-menu">The SAVE menu</h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>In the menu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SELECT</td>
+<td>what: SOUND, SET or PATTERN (the bank of 16, see Sequencer)</td>
+</tr>
+<tr>
+<td>ALGORITHM</td>
+<td>action: SAVE, LOAD, CLEAR, INIT</td>
+</tr>
+<tr>
+<td>PRESETS</td>
+<td>place</td>
+</tr>
+<tr>
+<td>SAVE</td>
+<td>do it</td>
+</tr>
+<tr>
+<td>HOME</td>
+<td>cancel</td>
+</tr>
+</tbody>
+</table>
+<p>The menu opens on SAVE and shows what the place holds.</p>
+<ul>
+<li><strong>CLEAR</strong> empties one of your sound places or a set. A
+part that is playing a cleared sound keeps it, marked
+<code>*</code>.</li>
+<li><strong>INIT, sound:</strong> the part takes sound 01 INIT. A
+changed sound waits at 00.</li>
+<li><strong>INIT, set:</strong> the whole instrument as when first
+switched on. Your saved sets and sounds are not touched, but the
+autosave will remember the fresh state. Undo brings the old one
+back.</li>
+<li><strong>INIT, drums</strong> (SELECT on SOUND with the drums
+chosen): lane settings and drum effect sends back to default. The kit
+stays.</li>
+</ul>
+<p>If a press would do nothing (loading or clearing an empty place), the
+menu stays open.</p>
+<p><strong>Writing and sound.</strong> Saving and clearing write to
+memory, which mutes the instrument for a moment. A write waits until no
+notes are playing. With <strong>SAVE WAITS ECHOES</strong> it also waits
+for the echoes to die. Otherwise the sound fades out, pauses and fades
+back. The key lights dim while it writes. While one set is waiting to be
+written, the menu cannot save, load or clear another set (it says
+<strong>WAIT: STILL SAVING</strong>), and an undo that would write
+another set waits too (<strong>UNDO WAITS: SAVING</strong>). HOME + key
+still loads.</p>
+<h2 id="undo">Undo</h2>
+<p>On <strong>GLO</strong>, <strong>SEL</strong> undoes and
+<strong>ENV</strong> redoes. The top of the screen shows what each would
+bring back.</p>
+<ul>
+<li>Four steps.</li>
+<li>A step is taken before loading, INIT, CLEAR and SAVE, and when you
+start turning a knob or PRESETS after a pause of 3 seconds. A run of
+turns is one step.</li>
+<li>When all four are used, knob and PRESETS steps are dropped first.
+Turning knobs never pushes out a load, INIT, CLEAR or SAVE; only newer
+ones of those can.</li>
+<li>Undo brings back the whole setup, except which part is on screen and
+the keys' octave. Going back past a load or CLEAR also takes back the
+knob changes made since. After undoing a SAVE or CLEAR, the place holds
+what it held before.</li>
+<li>A <strong>set's pattern is not part of this undo</strong>. Clearing
+a set leaves its pattern in memory (the next SAVE of that place replaces
+it), and undoing a SAVE brings back the old sounds but leaves the
+pattern that was saved with them. The pattern you are working on has its
+own undo: <strong>EDIT + SEQ</strong>.</li>
+<li>Changes made by MIDI controllers make no step of their own.</li>
+<li>Undo steps are lost at power off. Your saved sounds and sets are
+not.</li>
+</ul>
+<h2 id="midi">MIDI</h2>
+<p>Notes arrive on the channels in the Parts table. Drums take notes 36
+to 43 (kick to rim).</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CC 70</td>
+<td>cutoff</td>
+</tr>
+<tr>
+<td>CC 71</td>
+<td>resonance</td>
+</tr>
+<tr>
+<td>CC 72</td>
+<td>release</td>
+</tr>
+<tr>
+<td>CC 73</td>
+<td>attack</td>
+</tr>
+<tr>
+<td>CC 75, 76</td>
+<td>the shape's K3 and K4</td>
+</tr>
+<tr>
+<td>CC 77</td>
+<td>filter envelope amount</td>
+</tr>
+<tr>
+<td>CC 78</td>
+<td>filter type</td>
+</tr>
+<tr>
+<td>CC 64</td>
+<td>sustain pedal</td>
+</tr>
+<tr>
+<td>Pitch bend</td>
+<td>within the sound's bend range</td>
+</tr>
+<tr>
+<td>CC 123</td>
+<td>all notes off</td>
+</tr>
+<tr>
+<td>CC 120</td>
+<td>all sound off: the notes stop at once, echoes and reverb too</td>
+</tr>
+<tr>
+<td>Clock</td>
+<td>tempo</td>
+</tr>
+</tbody>
+</table>
+<p>The controller messages apply to the synth parts. Effects have no
+MIDI controllers yet.</p>
+<h2 id="the-song-chain">The song chain</h2>
+<p>A chain plays patterns one after another: a verse, a chorus, in
+order, each for as many bars as you set, round and round. The patterns
+come from the pattern bank (the 16 places of SAVE, SELECT on PATTERN),
+and four more are built in (D1 to D4, the demo song's).</p>
+<p><strong>SEL + SEQ</strong> opens the song page (HOME, or SEL + SEQ
+again, leaves it). It lists the chain around the cursor, the cursor's
+line white and the others grey: <code>01 PAT 03 X2</code> is entry 1,
+bank pattern 3, two bars. The last line of the list, NEW, is the place
+after the last entry.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SELECT, or a white key</td>
+<td>move the cursor to an entry</td>
+</tr>
+<tr>
+<td>K1</td>
+<td>the pattern of the entry: 1 to 16 (the bank), D1 to D4 (the demo),
+or <code>--</code> for none. On NEW, turning up adds an entry</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>how many bars (1 to 8)</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>right: insert a copy of the entry; left: delete it. With an empty
+chain, K3 to the right brings the <strong>demo song</strong></td>
+</tr>
+<tr>
+<td>K4</td>
+<td>the song ON or OFF</td>
+</tr>
+</tbody>
+</table>
+<p>With the song ON, <strong>PLAY</strong> starts the chain from its
+first entry (after the count-in when recording). The pattern changes on
+the bar line (the longest lane of the pattern sets the bar), with no
+gap, and the notes of the old pattern end. An entry whose bank place is
+empty is passed over; if none can be played, PLAY plays the pattern as
+it is. <strong>STOP</strong> ends the song and the next PLAY starts at
+entry 1. Starting the chain replaces the pattern you were working on
+(EDIT + SEQ brings it back). The pattern on the step view is the one
+playing; what you edit there is not written back to the bank, so the
+next round brings the bank's version again (SAVE it to the bank to keep
+it). The chain is saved with a set and with the autosave; loading a set
+that has no chain (from an earlier version) leaves the chain empty and
+off. A set loaded while the chain plays lets it go: the pattern goes on,
+and the new chain starts at the next PLAY.</p>
+<p><strong>The demo song</strong> is an old-console-game breakbeat at
+134 BPM in four patterns: D1 the beat, D2 the break, D3 the tune, D4 the
+drop. K3 to the right on an empty chain sets the chain, the tempo, the
+8BIT kit (when present) and a few sound settings for parts 2 to 4 (those
+settings are one undo step), and turns the song on; then press PLAY.</p>
+<h2 id="drum-kits">Drum kits</h2>
+<p>Four kits are built in, all made by code (no recordings):
+<strong>BALSAS</strong> (the first), <strong>CLUB</strong> (in the
+manner of a classic analogue drum machine), <strong>8BIT</strong> (a
+home computer's sound chip: pulse and triangle, noise, bit-crushed) and
+<strong>PIXEL</strong> (a pocket console: 4-bit volume in steps, jumping
+pitch). Each has the same eight lanes: kick, snare, closed hat, open
+hat, clap, tom, cymbal, rim. On the drum page, PRESETS chooses the kit:
+BALSAS, CLUB, 8BIT, PIXEL, then <strong>CUSTOM</strong> (and an uploaded
+kit of your own, below, before CUSTOM).</p>
+<p><strong>The custom kit</strong> takes each lane's sound from any lane
+of any kit. On the drum page, <strong>hold a lane key</strong> (the
+first eight white keys) and turn <strong>PRESETS</strong>: that lane
+steps through every lane of every kit, kit by kit, and plays the new
+sound so you can hear it. The screen shows where the lane's sound comes
+from, <code>SRC CLUB CL HAT</code>. Holding a lane key while one of the
+other kits plays starts CUSTOM afresh as a copy of that kit, so changing
+one lane is one step; while CUSTOM plays, only the lane you hold
+changes. The map is saved with the set. If a kit it points at is taken
+away (the uploaded one), only those lanes go quiet. One more, up to 100
+KB, can be sent from the computer, with the instrument silent (the
+memory above it keeps the saved patterns). Copy
+<code>tools/kits.example.json</code>, put your own WAV files in
+<code>samples/&lt;dir&gt;/</code> as it says, and run:</p>
+<pre><code>python3 tools/upload_kit.py --config my-kits.json NAME</code></pre>
+<p>(needs the <code>mido</code> and <code>python-rtmidi</code>
+packages). The samples are yours; this project contains no one else's.
+To take an uploaded kit off the unit again:
+<code>python3 tools/upload_kit.py --erase</code>.</p>
+<h2 id="if-the-screen-says-one-core">If the screen says ONE CORE</h2>
+<p>The second processor core has been switched off after a fault, and
+the instrument carries on with one: the reverb is off and, when busy,
+drum hits and then the quietest synth notes are dropped. Power off and
+on.</p>
+<h2 id="if-a-save-fails-and-starting-again-from-nothing">If a save
+fails, and starting again from nothing</h2>
+<ul>
+<li><strong>SAVE FAILED</strong> on the bottom line means the memory
+refused a write. The autosave tries again by itself a few times, three
+seconds apart (a sound, set or bank save you asked for is not repeated:
+do it again); if it keeps failing, your last changes are not saved:
+write down what matters, and report what you were doing to the
+project.</li>
+<li><strong>Power cuts</strong> during a save cannot lose what was
+already saved: sounds, sets and the autosave keep two copies, and a
+pattern written to a set or the bank goes through a journal that is
+finished at the next start.</li>
+<li><strong>Factory reset:</strong> hold <strong>EDIT + HOME +
+SAVE</strong> while you switch the unit on. The screen counts 3, 2, 1
+and erases everything you saved (sounds, sets, patterns, the autosave);
+let go before it reaches 0 to cancel. Kits and the firmware itself are
+not touched, and nothing else resets the saved data.</li>
+<li>Going back to an earlier build of this firmware is not covered by
+the tests. If you do, do a factory reset afterwards: an earlier build
+does not know the newer records, and this build leaves a record from a
+newer build alone: it does not load it and does not write over it (SAVE
+FAILED shows), until a factory reset.</li>
+</ul>
+<h2 id="installing-and-recovery">Installing and recovery</h2>
+<ul>
+<li><strong>Install</strong> a build over USB:
+<code>tools/flash.sh build/main.fwsc</code>. Your sounds and sets stay.
+A release build's USB serial console answers only <code>p</code>
+(status), <code>c</code> (crash record) and <code>h</code>;
+<code>tools/build.py --debug</code> adds the developer's test
+commands.</li>
+<li><strong>Update mode:</strong> hold OCT- and OCT+ for 5 seconds.
+Power off and on to leave it.</li>
+<li>If the firmware crashes during two starts in a row, the unit goes to
+update mode by itself.</li>
+<li>To go back to M-VAVE's own firmware you need M-VAVE's firmware file
+(this project does not provide it) and the rescue tool in
+<code>bsp/tools</code> (<code>fm1_rescue.py</code>, with the unit in
+update mode). Back up the unit before you flash anything.</li>
+</ul>
+</body>
+</html>
