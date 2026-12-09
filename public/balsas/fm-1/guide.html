@@ -194,12 +194,13 @@
 .fm .chapters div{border:1px solid var(--line);background:var(--panel);padding:.6rem .7rem;font-size:.85rem}.fm audio{width:100%;height:32px;margin-top:.4rem}
 .fm .panelbox{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(16rem,1fr);gap:1.2rem;align-items:start}
 @media(max-width:800px){.fm .panelbox{grid-template-columns:1fr}}
-.fm #panel{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line)}
+.fm #panel{width:100%;height:auto;display:block;background:#0d0e16;border:1px solid var(--line)}
+.fm #panel .body{fill:#2a2d3e;stroke:#6a7090;stroke-width:2}.fm #panel .grp{fill:#171925;stroke:#3a3e55;stroke-width:1.5}.fm #panel .scr{fill:#04040a;stroke:#0a0b12;stroke-width:3}
 .fm #panel .c{cursor:pointer}.fm #panel .c:focus{outline:none}
-.fm #panel .c rect.f,.fm #panel .c circle.f{fill:#222536;stroke:var(--line);stroke-width:2}
-.fm #panel .c.key rect.f{fill:#dedcd2}.fm #panel .c.black rect.f{fill:#171822}
-.fm #panel .c:hover .f,.fm #panel .c:focus .f,.fm #panel .c.on .f{stroke:var(--accent);stroke-width:3}.fm #panel .c.on .f{fill:#0c3a47}.fm #panel .c.on.key .f{fill:#9fe9ff}
-.fm #panel text{font:11px ui-monospace,Menlo,monospace;fill:var(--dim);pointer-events:none}.fm #panel .c.on text{fill:var(--accent)}
+.fm #panel .c rect.f,.fm #panel .c circle.f{fill:#3a3e56;stroke:#14151f;stroke-width:2}
+.fm #panel .c.knob circle.f{fill:#262838}.fm #panel .c.key rect.f{fill:#a9afc6}.fm #panel .c.black rect.f{fill:#4a4f6c}.fm #panel .slot{fill:#151722;pointer-events:none}
+.fm #panel .c:hover .f,.fm #panel .c:focus .f,.fm #panel .c.on .f{stroke:var(--accent);stroke-width:3}.fm #panel .c.on .f{fill:#0c3a47}.fm #panel .c.on.key .f{fill:#6fe3ff}.fm #panel .c.on.black .f{fill:#1d6a80}
+.fm #panel text{font:600 15px system-ui,sans-serif;letter-spacing:.06em;fill:#b9bfd6;text-anchor:middle;pointer-events:none}.fm #panel .c.key text{fill:#20243a}.fm #panel .c.on text{fill:#fff}.fm #panel .c.on.key text{fill:#06202a}
 .fm .fsbtn{margin:0 0 .8rem}.fm .fsclose{display:none}
 .fm .panelbox.full{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:row;align-items:stretch;gap:.5rem;padding:max(.5rem,env(safe-area-inset-top)) max(.5rem,env(safe-area-inset-right)) max(.5rem,env(safe-area-inset-bottom)) max(.5rem,env(safe-area-inset-left));overflow:hidden;height:100dvh}
 .fm .panelbox.full #panelwrap{flex:1 1 0;min-width:0;min-height:0;display:flex}.fm .panelbox.full #panel{flex:1;min-width:0;min-height:0;height:100%;border:0}
@@ -1153,7 +1154,8 @@ MIDI controllers yet.</p>
 <p>A chain plays patterns one after another: a verse, a chorus, in
 order, each for as many bars as you set, round and round. The patterns
 come from the pattern bank (the 16 places of SAVE, SELECT on PATTERN),
-and four more are built in (D1 to D4, the demo song's).</p>
+and five more are built in (D1 to D4, the demo song's, and D5, a dubstep
+beat).</p>
 <p><strong>SEL + SEQ</strong> opens the song page (HOME, or SEL + SEQ
 again, leaves it). It lists the chain around the cursor, the cursor's
 line white and the others grey: <code>01 PAT 03 X2</code> is entry 1,
@@ -1173,7 +1175,7 @@ after the last entry.</p>
 </tr>
 <tr>
 <td>K1</td>
-<td>the pattern of the entry: 1 to 16 (the bank), D1 to D4 (the demo),
+<td>the pattern of the entry: 1 to 16 (the bank), D1 to D5 (the demo),
 or <code>--</code> for none. On NEW, turning up adds an entry</td>
 </tr>
 <tr>
@@ -1183,7 +1185,8 @@ or <code>--</code> for none. On NEW, turning up adds an entry</td>
 <tr>
 <td>K3</td>
 <td>right: insert a copy of the entry; left: delete it. With an empty
-chain, K3 to the right brings the <strong>demo song</strong></td>
+chain, K3 to the right brings the <strong>demo song</strong> and K3 to
+the left the <strong>dubstep demo</strong></td>
 </tr>
 <tr>
 <td>K4</td>
@@ -1205,6 +1208,12 @@ it). The chain is saved with a set and with the autosave; loading a set
 that has no chain (from an earlier version) leaves the chain empty and
 off. A set loaded while the chain plays lets it go: the pattern goes on,
 and the new chain starts at the next PLAY.</p>
+<p><strong>The dubstep demo</strong> (D5) is a beat of 32 steps at 140
+BPM, half-time: a sub bass, a wobble made of one cutoff and timbre lock
+on every sixteenth, a stab and a tom roll at the end. K3 to the left on
+an empty chain puts D5 alone in the chain and sets the tempo, the CLUB
+kit (when present) and the sounds of parts 2 to 4 (those settings are
+one undo step). The song turns on; then press PLAY.</p>
 <p><strong>The demo song</strong> is an old-console-game breakbeat at
 134 BPM in four patterns: D1 the beat, D2 the break, D3 the tune, D4 the
 drop. K3 to the right on an empty chain sets the chain, the tempo, the
